@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mistletoe Mix-Up | Holiday Word Game</title>
+<title>Caplinger Mistletoe Mix-Up</title>
 
 <style>
 :root {
@@ -14,7 +14,7 @@
   --gold: #d6b46b;
   --red: #a9433e;
   --ink: #23352d;
-  --muted: #8c968c;
+  --muted: #788278;
 }
 
 * { box-sizing: border-box; }
@@ -31,11 +31,11 @@ header {
   background: var(--green);
   color: var(--cream);
   text-align: center;
-  padding: 30px 15px 24px;
+  padding: 30px 15px 25px;
   border-bottom: 4px solid var(--gold);
 }
 
-header .eyebrow {
+.eyebrow {
   text-transform: uppercase;
   letter-spacing: 4px;
   font: 11px Arial, sans-serif;
@@ -43,43 +43,61 @@ header .eyebrow {
 }
 
 header h1 {
-  font-size: clamp(34px, 7vw, 55px);
-  margin: 10px 0 5px;
-  letter-spacing: 2px;
+  font-size: clamp(30px, 7vw, 52px);
+  margin: 12px 0 7px;
+  letter-spacing: 1px;
 }
 
-header p {
-  font-size: 14px;
-  color: #e2e8dc;
-  margin: 0;
+header .slogan {
+  font-size: 15px;
+  font-style: italic;
+  color: #e7d8ae;
+  margin: 8px auto;
+  max-width: 500px;
+}
+
+header .tagline {
+  font: 10px Arial, sans-serif;
+  letter-spacing: 2px;
+  color: #d9e2d8;
+  text-transform: uppercase;
+  margin-top: 13px;
 }
 
 main {
-  max-width: 620px;
+  max-width: 640px;
   margin: auto;
-  padding: 22px 16px 50px;
+  padding: 22px 15px 45px;
 }
 
 .panel {
   background: white;
   border: 1px solid #e4dfd2;
   border-radius: 13px;
-  padding: 18px;
+  padding: 19px;
   margin-bottom: 17px;
   box-shadow: 0 3px 12px #243b2b0c;
 }
 
 h2 {
-  font-size: 20px;
+  font-size: 21px;
   margin: 0 0 12px;
 }
 
 .subtitle {
   color: var(--muted);
-  font: 12px Arial, sans-serif;
-  letter-spacing: 1px;
+  font: 11px Arial, sans-serif;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
+  margin-bottom: 9px;
 }
+
+.instructions {
+  font: 13px/1.65 Arial, sans-serif;
+  color: #6f786f;
+}
+
+.center { text-align: center; }
 
 .stats {
   display: grid;
@@ -98,6 +116,7 @@ h2 {
   display: block;
   font-size: 25px;
   color: var(--green);
+  overflow-wrap: anywhere;
 }
 
 .stat span {
@@ -120,7 +139,6 @@ input {
   border-radius: 7px;
   padding: 12px;
   font-size: 15px;
-  font-family: Arial, sans-serif;
 }
 
 button {
@@ -171,44 +189,27 @@ button:disabled {
   border-radius: 10px;
   background: #f7f5ee;
   color: var(--green);
-  font-family: Georgia, serif;
   font-size: clamp(27px, 7vw, 39px);
   font-weight: bold;
   box-shadow: 0 3px 0 #d6d1c5;
   padding: 0;
-  position: relative;
 }
 
 .tile.selected {
   background: var(--green2);
   color: white;
   border-color: var(--gold);
-  box-shadow: 0 3px 0 #163c2c;
   transform: translateY(2px);
-}
-
-.tile.used {
-  opacity: .35;
-}
-
-.tile:disabled {
-  opacity: .35;
 }
 
 .current-word {
   text-align: center;
-  min-height: 40px;
+  min-height: 42px;
   font-size: 27px;
   letter-spacing: 5px;
   color: var(--green);
   font-weight: bold;
   padding: 7px;
-}
-
-.instructions {
-  font: 13px/1.6 Arial, sans-serif;
-  color: #6f786f;
-  text-align: center;
 }
 
 .action-row {
@@ -218,11 +219,11 @@ button:disabled {
   gap: 8px;
 }
 
-.action-row button { min-width: 100px; }
+.action-row button { min-width: 95px; }
 
 .timer {
   text-align: center;
-  font-size: 34px;
+  font-size: 36px;
   font-weight: bold;
   color: var(--green);
   margin: 8px 0;
@@ -263,9 +264,10 @@ button:disabled {
 .leaderboard-row {
   display: flex;
   justify-content: space-between;
+  gap: 10px;
   border-bottom: 1px solid #ecece5;
   padding: 10px 2px;
-  font: 14px Arial, sans-serif;
+  font: 13px Arial, sans-serif;
 }
 
 .leaderboard-row strong { color: var(--green); }
@@ -275,18 +277,56 @@ button:disabled {
   font: 13px Arial, sans-serif;
   min-height: 22px;
   color: var(--red);
-  margin: 8px 0;
+  margin: 9px 0;
+}
+
+.dictionary-status {
+  border-radius: 7px;
+  padding: 10px;
+  background: #f0f3ec;
+  font: 12px Arial, sans-serif;
+  color: var(--green);
+  text-align: center;
+  margin: 12px 0;
+}
+
+.dictionary-status.error {
+  background: #f8e9e6;
+  color: var(--red);
+}
+
+.rules-box {
+  background: #f5f5ef;
+  border-radius: 9px;
+  padding: 14px;
+  margin: 14px 0;
+  font: 14px/1.8 Arial, sans-serif;
+}
+
+.rules-box strong { color: var(--green); }
+
+.rule-note {
+  border-left: 3px solid var(--gold);
+  padding: 10px 12px;
+  background: #faf6eb;
+  font: italic 13px/1.6 Arial, sans-serif;
+  margin: 15px 0;
+}
+
+.hidden { display: none !important; }
+
+.full-button {
+  width: 100%;
+  margin-top: 10px;
 }
 
 footer {
   text-align: center;
   color: #899188;
-  font: 11px Arial, sans-serif;
+  font: 10px Arial, sans-serif;
   padding: 20px;
   letter-spacing: 1px;
 }
-
-.hidden { display: none !important; }
 
 @media(max-width:400px) {
   main { padding: 15px 10px 35px; }
@@ -299,16 +339,115 @@ footer {
 <body>
 
 <header>
-  <div class="eyebrow">A little holiday competition</div>
-  <h1>🎄 Mistletoe Mix-Up</h1>
-  <p>Find the words. Beat the clock. Claim the crown.</p>
+  <div class="eyebrow">The Official Caplinger Family Competition</div>
+  <h1>🎄 Caplinger<br>Mistletoe Mix-Up</h1>
+  <div class="slogan">
+    "Prove you're the smartest one in the room.
+    Again. We dare you."
+  </div>
+  <div class="tagline">
+    Big brains. Bigger egos. Questionable vocabulary.
+  </div>
 </header>
 
 <main>
 
+<!-- RULES SCREEN: FIRST THING PLAYERS SEE -->
+
+<section class="panel" id="rulesScreen">
+
+  <div class="subtitle">Before you embarrass yourself</div>
+  <h2>Welcome to the Family Word Games.</h2>
+
+  <p class="instructions">
+    It's the holiday season. The food is questionable,
+    the family opinions are strong, and apparently
+    everybody thinks they're a genius.
+  </p>
+
+  <div class="rule-note">
+    "We're not saying this game will expose who's
+    actually intelligent. We're just saying the
+    leaderboard won't lie."
+  </div>
+
+  <h2>📖 Official Rules</h2>
+
+  <div class="rules-box">
+    <strong>1. Find the words.</strong><br>
+    You have 90 seconds to find as many words as possible
+    using the 4×4 letter board.
+
+    <br><br>
+    <strong>2. Connect your letters.</strong><br>
+    Letters must touch horizontally, vertically,
+    or diagonally.
+
+    <br><br>
+    <strong>3. No cheating.</strong><br>
+    You cannot use the same tile twice in a single word.
+
+    <br><br>
+    <strong>4. Real words only.</strong><br>
+    Words must contain at least 3 letters and be in
+    the game's English dictionary. No proper names,
+    abbreviations, or made-up nonsense.
+
+    <br><br>
+    <strong>5. No repeats.</strong><br>
+    Each word can only score once per turn.
+
+    <br><br>
+    <strong>6. Everyone gets the same board.</strong><br>
+    The daily board is shared by everyone playing
+    on the same date.
+  </div>
+
+  <h2>🏆 Scoring</h2>
+
+  <div class="stats">
+    <div class="stat"><strong>1</strong><span>3 letters</span></div>
+    <div class="stat"><strong>2</strong><span>4 letters</span></div>
+    <div class="stat"><strong>4</strong><span>5 letters</span></div>
+  </div>
+
+  <div class="stats" style="margin-top:9px">
+    <div class="stat"><strong>6</strong><span>6 letters</span></div>
+    <div class="stat"><strong>10</strong><span>7 letters</span></div>
+    <div class="stat"><strong>15</strong><span>8+ letters</span></div>
+  </div>
+
+  <div class="rule-note">
+    Bonus rule: Arguing that a word is real does not
+    automatically make it real. The dictionary decides.
+    You are welcome to complain to management.
+    Management does not care.
+  </div>
+
+  <div class="dictionary-status" id="dictionaryStatus">
+    Loading the official word dictionary...
+  </div>
+
+  <button class="gold full-button" id="enterButton"
+    onclick="enterGame()" disabled>
+    Loading Dictionary...
+  </button>
+
+  <p class="instructions center">
+    By continuing, you acknowledge that losing may
+    negatively affect your holiday reputation.
+  </p>
+
+</section>
+
+<!-- MAIN GAME -->
+
+<div id="gameScreen" class="hidden">
+
   <section class="panel">
-    <div class="subtitle">Today's holiday challenge</div>
-    <h2 id="dateDisplay">The Daily Grid</h2>
+    <div class="subtitle">Today's family challenge</div>
+    <h2 id="dateDisplay">Daily Grid</h2>
+
     <div class="stats">
       <div class="stat">
         <strong id="playerScore">0</strong>
@@ -326,23 +465,26 @@ footer {
   </section>
 
   <section class="panel">
-    <div class="subtitle">Who's playing?</div>
+    <div class="subtitle">Who's about to talk a big game?</div>
     <h2 id="playerHeading">Enter Player Name</h2>
+
     <div class="player-row">
       <input id="playerName" maxlength="20"
-        placeholder="Enter your name" />
+        placeholder="Enter your name">
       <button class="primary" id="startButton"
         onclick="startGame()">Start Turn</button>
     </div>
-    <p class="instructions">
-      Take turns using the same daily board.
-      Each player gets 90 seconds.
+
+    <p class="instructions center">
+      Pass the device to the next player after each turn.
     </p>
   </section>
 
   <section class="panel">
-    <div class="subtitle">Your letter board</div>
+    <div class="subtitle">The battlefield</div>
+
     <div class="timer" id="timer">1:30</div>
+
     <div class="progress">
       <div class="progress-bar" id="timerBar"></div>
     </div>
@@ -352,36 +494,38 @@ footer {
     <div class="current-word" id="currentWord">—</div>
 
     <div class="action-row">
-      <button class="secondary" onclick="undoLetter()"
-        id="undoButton" disabled>Undo</button>
-      <button class="primary" onclick="submitWord()"
-        id="submitButton" disabled>Submit Word</button>
-      <button class="danger" onclick="clearSelection()"
-        id="clearButton" disabled>Clear</button>
+      <button class="secondary" id="undoButton"
+        onclick="undoLetter()" disabled>Undo</button>
+
+      <button class="primary" id="submitButton"
+        onclick="submitWord()" disabled>Submit</button>
+
+      <button class="danger" id="clearButton"
+        onclick="clearSelection()" disabled>Clear</button>
     </div>
 
     <div class="message" id="message">
-      Enter your name and start your turn!
+      Waiting for the next genius.
     </div>
 
-    <p class="instructions">
-      Connect neighboring letters in any direction.
-      Diagonals count! Each tile can only be used once
-      per word. Words must contain at least 3 letters.
+    <p class="instructions center">
+      Connect touching letters. Diagonals count.
+      Each tile can only be used once per word.
     </p>
   </section>
 
   <section class="panel">
-    <div class="subtitle">Your discoveries</div>
+    <div class="subtitle">Your intellectual achievements</div>
     <h2>Words Found</h2>
     <div class="word-list" id="wordList">
-      <span class="instructions">Your words will appear here.</span>
+      <span class="instructions">Nothing to brag about yet.</span>
     </div>
   </section>
 
   <section class="panel hidden" id="resultsPanel">
-    <div class="subtitle">Turn complete</div>
-    <h2 id="resultsHeading">Nice work!</h2>
+    <div class="subtitle">Your moment of truth</div>
+    <h2 id="resultsHeading">Turn Complete!</h2>
+
     <div class="stats">
       <div class="stat">
         <strong id="finalScore">0</strong>
@@ -396,163 +540,144 @@ footer {
         <span>Longest</span>
       </div>
     </div>
-    <p class="instructions" id="resultsMessage"></p>
-    <button class="gold" style="width:100%"
+
+    <p class="instructions center" id="resultsMessage"></p>
+
+    <button class="gold full-button"
       onclick="nextPlayer()">Next Player →</button>
   </section>
 
   <section class="panel">
-    <div class="subtitle">The family competition</div>
+    <div class="subtitle">The family pecking order</div>
     <h2>🏆 Holiday Leaderboard</h2>
+
     <div id="leaderboard">
-      <p class="instructions">No scores yet. Be the first!</p>
+      <p class="instructions">No scores yet. Plenty of opportunity to disappoint.</p>
     </div>
-    <button class="secondary" style="margin-top:12px"
-      onclick="resetScores()">Reset Leaderboard</button>
+
+    <button class="secondary full-button"
+      onclick="resetScores()">Reset Today's Leaderboard</button>
   </section>
 
-  <section class="panel">
-    <div class="subtitle">How to play</div>
-    <h2>The Rules</h2>
-    <p class="instructions" style="text-align:left">
-      • Find as many real words as you can in 90 seconds.<br>
-      • Letters must be adjacent, including diagonally.<br>
-      • You cannot reuse a letter tile within a word.<br>
-      • Words must have at least 3 letters.<br>
-      • Each word can only be submitted once per turn.<br>
-      • Proper names and abbreviations don't count.<br>
-      • Everyone plays the same daily grid.<br><br>
-      <b>Scoring:</b><br>
-      3 letters = 1 point<br>
-      4 letters = 2 points<br>
-      5 letters = 4 points<br>
-      6 letters = 6 points<br>
-      7 letters = 10 points<br>
-      8+ letters = 15 points
-    </p>
-  </section>
+  <button class="secondary full-button"
+    onclick="showRules()">View Rules Again</button>
+
+</div>
 
 </main>
 
 <footer>
-  MADE WITH A LITTLE HOLIDAY SPIRIT · MISTLETOE MIX-UP
+  CAPLINGER MISTLETOE MIX-UP ·
+  MAY THE BEST WORD NERD WIN
 </footer>
 
 <script>
 
-// ----------------------------------
-// GAME SETTINGS
-// ----------------------------------
+// ==========================================
+// CAPLINGER MISTLETOE MIX-UP
+// ==========================================
+
+// DICTIONARY FILE:
+// Place words.txt in the SAME repository folder
+// as index.html. One English word per line.
+
+let WORDS = new Set();
+let dictionaryReady = false;
+
+async function loadDictionary() {
+  const status = document.getElementById("dictionaryStatus");
+  const enterButton = document.getElementById("enterButton");
+
+  try {
+    const response = await fetch("./words.txt", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not find words.txt");
+    }
+
+    const text = await response.text();
+
+    WORDS = new Set(
+      text.split(/\r?\n/)
+        .map(word => word.trim().toLowerCase())
+        .filter(word => /^[a-z]{3,}$/.test(word))
+    );
+
+    if (WORDS.size < 1000) {
+      throw new Error("Dictionary appears incomplete.");
+    }
+
+    dictionaryReady = true;
+
+    status.className = "dictionary-status";
+
+    status.textContent =
+      "✓ Dictionary loaded successfully: " +
+      WORDS.size.toLocaleString() +
+      " English words available.";
+
+    enterButton.disabled = false;
+    enterButton.textContent = "I Accept My Fate. Let's Play! →";
+
+  } catch(error) {
+
+    dictionaryReady = false;
+
+    status.className = "dictionary-status error";
+
+    status.textContent =
+      "Dictionary error: " + error.message +
+      ". Make sure words.txt is uploaded beside index.html.";
+
+    enterButton.disabled = true;
+    enterButton.textContent = "Dictionary Required";
+    console.error(error);
+  }
+}
+
+// ==========================================
+// SCREEN MANAGEMENT
+// ==========================================
+
+function enterGame() {
+  if (!dictionaryReady) return;
+
+  document.getElementById("rulesScreen").classList.add("hidden");
+  document.getElementById("gameScreen").classList.remove("hidden");
+
+  document.getElementById("dateDisplay").textContent =
+    new Date().toLocaleDateString(undefined,{
+      weekday:"long",
+      month:"long",
+      day:"numeric"
+    });
+
+  renderLeaderboard();
+  document.getElementById("playerName").focus();
+}
+
+function showRules() {
+  if (running) {
+    alert("Finish your turn before leaving the battlefield.");
+    return;
+  }
+
+  document.getElementById("gameScreen").classList.add("hidden");
+  document.getElementById("rulesScreen").classList.remove("hidden");
+}
+
+// ==========================================
+// DAILY LETTER BOARD
+// ==========================================
 
 const TURN_LENGTH = 90;
-const SIZE = 4;
-
-// A compact built-in dictionary.
-// Add words here to expand accepted vocabulary.
-
-const WORDS = new Set(`
-able about above acid acre act add age ago air all also
-am an and ant any ape apple are arm art as ask at ate
-aunt autumn away
-
-back bad bag bake ball band bank bar barn base bath
-be bear beat bed bee been beer bell best bet big bird
-bit black block blue boat body book born both box boy
-bread break bright bring brown bug build burn bus buy
-by
-
-cake call calm came can candy cap car card care carry
-case cat catch chair chance change chase chat check cheer
-chest child chip choose church city class clean clear clock
-close cloud coat cold color come cook cool corn cost count
-cover cow craft cream crew crop cross crowd crown cry cup
-cut
-
-dad dance dark date day dear deck deep deer desk did die
-dig dinner dirt do dog doll done door dot down draw dream
-dress drink drive drop dry duck during dust
-
-each ear early earth east easy eat egg eight elf else end
-enjoy enough enter even ever every eye
-
-face fact fall family fan far farm fast fat fear feel feet
-fell felt few field find fine fire first fish fit five flag
-flat fly food foot for forest four free fresh friend from
-front frost fun funny
-
-game garden gave get gift girl give glad glass go goat goes
-gold good got grand grass great green grew ground group grow
-guess guest guide
-
-had hair half hand hands hang happy hard has hat have he
-head hear heart heat held help her here high hill him his
-hit home hope hot house how hug
-
-ice if in into is it its
-
-jam jar job join joy judge jump just
-
-keep kept key kick kid kind king kiss kitchen knew know
-
-lace lake land last late laugh lay lead leaf learn leave
-left leg let life light like line list live log long look
-love low lucky lunch
-
-made make man many map mark may me meal mean meet melt men
-merry met milk mind mine miss mix mom moon more morning most
-mother move much music must my
-
-name near need nest net new next nice night nine no north
-nose not note now number nut
-
-oak of off offer often oil old on once one only open or
-orange order other our out over own owl
-
-pack page paid paint pair pan paper park part party pass
-past path peace pen people pet pick picture pie piece pig
-pin pink place plan play please plum plus poem point pond
-pop pot pound power present pretty prize proud pull pumpkin
-pure push put
-
-queen quick quiet quiz
-
-race rain ran rang reach read ready real red rest rich ride
-right ring road rock roll room root rose round row run
-
-sad safe said sail salt same sand sat save saw say school
-sea season seat see seed seem seen sell send sent set seven
-she sheep shine ship shirt shoe shop short show shut side
-sign sing sit six size ski sky sleep slow small snow so
-soap soft some son song soon sort sound south space speak
-spell spend spot spring stand star start stay step stick
-still stone stop store story street strong such summer sun
-sweet swim
-
-table take talk tall tap tea teach team tell ten tent than
-thank that the their them then there these they thing think
-this three through throw tie time tiny to today toe together
-told too top town toy tree trip true try turn two
-
-under up upon us use
-
-very
-
-wait walk wall want warm was wash watch water way we wear
-weather week well went were west wet what when where which
-white who whole why wide wife wild will win wind winter wish
-with wolf woman wood word work world worm would write
-
-yard year yellow yes yet you young your
-
-zip zoo
-`.split(/\s+/));
-
-// ----------------------------------
-// DAILY BOARD GENERATION
-// ----------------------------------
+const letters = makeBoard();
 
 function dateKey() {
   const d = new Date();
+
   return d.getFullYear() + "-" +
     String(d.getMonth()+1).padStart(2,"0") + "-" +
     String(d.getDate()).padStart(2,"0");
@@ -560,6 +685,7 @@ function dateKey() {
 
 function seededRandom(seed) {
   let x = seed;
+
   return function() {
     x = (x * 1664525 + 1013904223) >>> 0;
     return x / 4294967296;
@@ -569,36 +695,35 @@ function seededRandom(seed) {
 function makeBoard() {
   const key = dateKey();
   let seed = 0;
+
   for (let i=0; i<key.length; i++) {
     seed = (seed * 31 + key.charCodeAt(i)) >>> 0;
   }
 
   const random = seededRandom(seed);
 
-  // Balanced letter pool, with useful vowels and consonants.
-  const pool = "AAAAAAAEEEEEEEIIIIIOOOOOUUUU" +
+  const pool =
+    "AAAAAAAEEEEEEEIIIIIOOOOOUUUU" +
     "BBBBCCDDDFFFFGGGHHHJKLLLMMMM" +
     "NNNNRRRRSSSSTTTTTTVVWWYY";
 
-  let letters = [];
-  for(let i=0; i<16; i++) {
-    letters.push(pool[Math.floor(random()*pool.length)]);
+  let result = [];
+
+  for (let i=0; i<16; i++) {
+    result.push(pool[Math.floor(random()*pool.length)]);
   }
 
-  // Shuffle the letters deterministically.
-  for(let i=letters.length-1; i>0; i--) {
+  for (let i=result.length-1; i>0; i--) {
     const j=Math.floor(random()*(i+1));
-    [letters[i],letters[j]]=[letters[j],letters[i]];
+    [result[i],result[j]]=[result[j],result[i]];
   }
 
-  return letters;
+  return result;
 }
 
-const letters = makeBoard();
-
-// ----------------------------------
+// ==========================================
 // GAME STATE
-// ----------------------------------
+// ==========================================
 
 let selected = [];
 let foundWords = new Set();
@@ -607,92 +732,88 @@ let seconds = TURN_LENGTH;
 let running = false;
 let timerInterval = null;
 let currentPlayer = "";
-let currentScores = {};
-let turnNumber = 0;
 
 const board = document.getElementById("board");
 
-document.getElementById("dateDisplay").textContent =
-  new Date().toLocaleDateString(undefined,{
-    weekday:"long",
-    month:"long",
-    day:"numeric"
-  });
-
-// ----------------------------------
-// BUILD THE BOARD
-// ----------------------------------
+// ==========================================
+// BUILD BOARD
+// ==========================================
 
 function buildBoard() {
   board.innerHTML = "";
 
   letters.forEach((letter,index)=>{
     const tile=document.createElement("button");
+
     tile.className="tile";
     tile.textContent=letter;
     tile.id="tile-"+index;
     tile.disabled=true;
     tile.onclick=()=>selectLetter(index);
+
     board.appendChild(tile);
   });
 }
 
 buildBoard();
 
-// ----------------------------------
-// PLAYER MANAGEMENT
-// ----------------------------------
+// ==========================================
+// PLAYER START
+// ==========================================
 
 function startGame() {
-  const name=document.getElementById("playerName")
-    .value.trim();
-
-  if(!name) {
-    showMessage("Please enter your name first.");
+  if (!dictionaryReady || WORDS.size === 0) {
+    showMessage("Dictionary is not ready. Please wait.");
     return;
   }
 
-  if(running) return;
+  if (running) return;
+
+  const name=document.getElementById("playerName")
+    .value.trim();
+
+  if (!name) {
+    showMessage("Please enter your name.");
+    return;
+  }
 
   currentPlayer=name;
-  document.getElementById("playerHeading").textContent=
-    "Playing: "+name;
-
-  document.getElementById("startButton").disabled=true;
-  document.getElementById("playerName").disabled=true;
-
-  document.getElementById("resultsPanel").classList.add("hidden");
-
   selected=[];
   foundWords=new Set();
   score=0;
   seconds=TURN_LENGTH;
   running=true;
 
+  document.getElementById("playerHeading").textContent =
+    "Playing: " + name;
+
+  document.getElementById("startButton").disabled=true;
+  document.getElementById("playerName").disabled=true;
+  document.getElementById("resultsPanel").classList.add("hidden");
+
   updateStats();
   renderWords();
-  updateSelection();
 
-  document.querySelectorAll(".tile").forEach(t=>{
-    t.disabled=false;
+  document.querySelectorAll(".tile").forEach(tile=>{
+    tile.disabled=false;
   });
 
-  showMessage("Find as many words as you can!");
+  updateSelection();
   updateTimer();
+
+  showMessage("The clock is ticking. Show us what you've got.");
 
   timerInterval=setInterval(()=>{
     seconds--;
     updateTimer();
 
-    if(seconds<=0) {
-      endGame();
-    }
+    if (seconds<=0) endGame();
   },1000);
 }
 
-// ----------------------------------
+// ==========================================
 // LETTER SELECTION
-// ----------------------------------
+// ==========================================
 
 function adjacent(a,b) {
   const rowA=Math.floor(a/4);
@@ -701,24 +822,23 @@ function adjacent(a,b) {
   const colB=b%4;
 
   return Math.abs(rowA-rowB)<=1 &&
-    Math.abs(colA-colB)<=1 &&
-    a!==b;
+    Math.abs(colA-colB)<=1 && a!==b;
 }
 
 function selectLetter(index) {
-  if(!running) return;
+  if (!running) return;
 
-  if(selected.includes(index)) {
-    if(selected[selected.length-1]===index) {
+  if (selected.includes(index)) {
+    if (selected[selected.length-1]===index) {
       selected.pop();
     } else {
-      showMessage("You can only undo the last letter.");
+      showMessage("You can only undo your last letter.");
       return;
     }
   } else {
-    if(selected.length>0 &&
-      !adjacent(selected[selected.length-1],index)) {
-      showMessage("That letter isn't touching your last one!");
+    if (selected.length>0 &&
+        !adjacent(selected[selected.length-1],index)) {
+      showMessage("That letter isn't touching your last one.");
       return;
     }
 
@@ -735,21 +855,20 @@ function updateSelection() {
 
   const word=selected.map(i=>letters[i]).join("");
 
-  document.getElementById("currentWord").textContent=
-    word || "—";
+  document.getElementById("currentWord").textContent=word || "—";
 
-  document.getElementById("undoButton").disabled=
+  document.getElementById("undoButton").disabled =
     !running || selected.length===0;
 
-  document.getElementById("clearButton").disabled=
+  document.getElementById("clearButton").disabled =
     !running || selected.length===0;
 
-  document.getElementById("submitButton").disabled=
+  document.getElementById("submitButton").disabled =
     !running || selected.length<3;
 }
 
 function undoLetter() {
-  if(!running) return;
+  if (!running) return;
   selected.pop();
   updateSelection();
 }
@@ -759,41 +878,44 @@ function clearSelection() {
   updateSelection();
 }
 
-// ----------------------------------
-// WORD VALIDATION AND SCORING
-// ----------------------------------
+// ==========================================
+// VALIDATION AND SCORING
+// ==========================================
 
 function wordPoints(length) {
-  if(length===3) return 1;
-  if(length===4) return 2;
-  if(length===5) return 4;
-  if(length===6) return 6;
-  if(length===7) return 10;
+  if (length===3) return 1;
+  if (length===4) return 2;
+  if (length===5) return 4;
+  if (length===6) return 6;
+  if (length===7) return 10;
   return 15;
 }
 
 function submitWord() {
-  if(!running || selected.length<3) return;
+  if (!running || selected.length<3) return;
 
   const word=selected.map(i=>letters[i]).join("").toLowerCase();
 
-  if(foundWords.has(word)) {
-    showMessage("You already found "+word.toUpperCase()+"!");
+  if (foundWords.has(word)) {
+    showMessage("Already found! We're not giving you points twice.");
     clearSelection();
     return;
   }
 
-  if(!WORDS.has(word)) {
-    showMessage(word.toUpperCase()+" isn't in our dictionary.");
+  if (!WORDS.has(word)) {
+    showMessage(word.toUpperCase() +
+      " isn't in our dictionary. Nice try, Shakespeare.");
     clearSelection();
     return;
   }
 
   foundWords.add(word);
+
   const points=wordPoints(word.length);
   score+=points;
 
-  showMessage("Excellent! +"+points+" points!");
+  showMessage("Excellent! +" + points + " points. Don't get cocky.");
+
   clearSelection();
   updateStats();
   renderWords();
@@ -808,15 +930,18 @@ function renderWords() {
   const list=document.getElementById("wordList");
   list.innerHTML="";
 
-  if(foundWords.size===0) {
-    list.innerHTML='<span class="instructions">Your words will appear here.</span>';
+  if (foundWords.size===0) {
+    list.innerHTML=
+      '<span class="instructions">Nothing to brag about yet.</span>';
     return;
   }
 
   [...foundWords].sort().forEach(word=>{
     const chip=document.createElement("span");
+
     chip.className="word-chip";
     chip.textContent=word.toUpperCase()+" +"+wordPoints(word.length);
+
     list.appendChild(chip);
   });
 }
@@ -825,15 +950,15 @@ function showMessage(message) {
   document.getElementById("message").textContent=message;
 }
 
-// ----------------------------------
+// ==========================================
 // TIMER
-// ----------------------------------
+// ==========================================
 
 function updateTimer() {
   const mins=Math.floor(seconds/60);
   const secs=seconds%60;
 
-  document.getElementById("timer").textContent=
+  document.getElementById("timer").textContent =
     mins+":"+String(secs).padStart(2,"0");
 
   document.getElementById("timeDisplay").textContent=seconds;
@@ -842,24 +967,24 @@ function updateTimer() {
     "warning",seconds<=15
   );
 
-  document.getElementById("timerBar").style.width=
+  document.getElementById("timerBar").style.width =
     (seconds/TURN_LENGTH*100)+"%";
 }
 
-// ----------------------------------
-// END OF TURN
-// ----------------------------------
+// ==========================================
+// END TURN
+// ==========================================
 
 function endGame() {
-  if(!running) return;
+  if (!running) return;
 
   running=false;
   clearInterval(timerInterval);
   selected=[];
 
-  document.querySelectorAll(".tile").forEach(t=>{
-    t.disabled=true;
-    t.classList.remove("selected");
+  document.querySelectorAll(".tile").forEach(tile=>{
+    tile.disabled=true;
+    tile.classList.remove("selected");
   });
 
   updateSelection();
@@ -870,7 +995,8 @@ function endGame() {
   document.getElementById("finalScore").textContent=score;
   document.getElementById("finalWords").textContent=foundWords.size;
 
-  const longest=[...foundWords].sort((a,b)=>b.length-a.length)[0]||"—";
+  const longest=[...foundWords]
+    .sort((a,b)=>b.length-a.length)[0] || "—";
 
   document.getElementById("longestWord").textContent=
     longest.toUpperCase();
@@ -879,23 +1005,24 @@ function endGame() {
     "Well played, "+currentPlayer+"!";
 
   document.getElementById("resultsMessage").textContent=
-    "You found "+foundWords.size+
-    " words and earned "+score+" points.";
+    score>=30 ? "Impressive. Unfortunately, we all have to hear about it now." :
+    score>=15 ? "Not bad. Try not to let it go to your head." :
+    "There's always next time. Maybe bring a dictionary.";
 
   document.getElementById("resultsPanel").classList.remove("hidden");
 
   saveScore(currentPlayer,score);
   renderLeaderboard();
 
-  showMessage("Time's up! Your turn is complete.");
+  showMessage("Time's up! Your reign of terror is over.");
 }
 
-// ----------------------------------
+// ==========================================
 // FAMILY LEADERBOARD
-// ----------------------------------
+// ==========================================
 
 function storageKey() {
-  return "mistletoe-scores-"+dateKey();
+  return "caplinger-mistletoe-scores-"+dateKey();
 }
 
 function getScores() {
@@ -909,7 +1036,7 @@ function getScores() {
 function saveScore(name,points) {
   const scores=getScores();
 
-  if(!scores[name]) scores[name]=[];
+  if (!scores[name]) scores[name]=[];
 
   scores[name].push(points);
 
@@ -918,6 +1045,7 @@ function saveScore(name,points) {
 
 function renderLeaderboard() {
   const scores=getScores();
+
   const entries=Object.entries(scores)
     .map(([name,values])=>({
       name,
@@ -929,9 +1057,9 @@ function renderLeaderboard() {
   const container=document.getElementById("leaderboard");
   container.innerHTML="";
 
-  if(entries.length===0) {
+  if (entries.length===0) {
     container.innerHTML=
-      '<p class="instructions">No scores yet. Be the first!</p>';
+      '<p class="instructions">No scores yet. Plenty of opportunity to disappoint.</p>';
     return;
   }
 
@@ -941,9 +1069,8 @@ function renderLeaderboard() {
 
     const left=document.createElement("span");
     left.textContent=
-      ["🥇","🥈","🥉"][index] || (index+1)+".";
-    left.textContent+=" "+entry.name+" ("+
-      entry.turns+" turns)";
+      (["🥇","🥈","🥉"][index] || (index+1)+".")+
+      " "+entry.name+" ("+entry.turns+" turns)";
 
     const right=document.createElement("strong");
     right.textContent=entry.score+" pts";
@@ -953,11 +1080,18 @@ function renderLeaderboard() {
   });
 }
 
+// ==========================================
+// NEXT PLAYER
+// ==========================================
+
 function nextPlayer() {
   document.getElementById("resultsPanel").classList.add("hidden");
+
   document.getElementById("playerHeading").textContent=
     "Enter Next Player";
+
   document.getElementById("playerName").value="";
+  document.getElementById("playerName").disabled=false;
   document.getElementById("playerName").focus();
 
   document.getElementById("playerScore").textContent="0";
@@ -968,24 +1102,34 @@ function nextPlayer() {
   document.getElementById("timerBar").style.width="100%";
 
   document.getElementById("currentWord").textContent="—";
+
   document.getElementById("wordList").innerHTML=
-    '<span class="instructions">Your words will appear here.</span>';
+    '<span class="instructions">Nothing to brag about yet.</span>';
 
   document.getElementById("startButton").disabled=false;
 
   buildBoard();
-  showMessage("Ready for the next player!");
+  showMessage("Same board. New victim. Good luck.");
 }
 
+// ==========================================
+// RESET LEADERBOARD
+// ==========================================
+
 function resetScores() {
-  if(!confirm("Reset today's family leaderboard?")) return;
+  if (!confirm("Erase today's family leaderboard?")) return;
 
   localStorage.removeItem(storageKey());
   renderLeaderboard();
 }
 
-renderLeaderboard();
+// ==========================================
+// INITIALIZE
+// ==========================================
+
+loadDictionary();
 
 </script>
+
 </body>
 </html>
