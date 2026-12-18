@@ -1,1134 +1,794 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Caplinger Mistletoe Mix-Up</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#164438">
+<meta name="description" content="90 seconds. 16 letters. A lifetime of Caplinger bragging rights. The unofficial family word championship.">
+<meta property="og:title" content="Caplinger Mistletoe Mixup">
+<meta property="og:description" content="Big brains. Bigger egos. Questionable vocabulary. Years of bathroom training optional.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jfrase14.github.io/Caplinger-Mistletoe-Mixup/">
+<title>Caplinger Mistletoe Mixup</title>
 <style>
-:root {
-  --green: #173d30;
-  --green2: #285944;
-  --cream: #f7f3e9;
-  --gold: #d6b46b;
-  --red: #a9433e;
-  --ink: #23352d;
-  --muted: #788278;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--cream);
-  color: var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
-}
-
-header {
-  background: var(--green);
-  color: var(--cream);
-  text-align: center;
-  padding: 30px 15px 25px;
-  border-bottom: 4px solid var(--gold);
-}
-
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  font: 11px Arial, sans-serif;
-  color: var(--gold);
-}
-
-header h1 {
-  font-size: clamp(30px, 7vw, 52px);
-  margin: 12px 0 7px;
-  letter-spacing: 1px;
-}
-
-header .slogan {
-  font-size: 15px;
-  font-style: italic;
-  color: #e7d8ae;
-  margin: 8px auto;
-  max-width: 500px;
-}
-
-header .tagline {
-  font: 10px Arial, sans-serif;
-  letter-spacing: 2px;
-  color: #d9e2d8;
-  text-transform: uppercase;
-  margin-top: 13px;
-}
-
-main {
-  max-width: 640px;
-  margin: auto;
-  padding: 22px 15px 45px;
-}
-
-.panel {
-  background: white;
-  border: 1px solid #e4dfd2;
-  border-radius: 13px;
-  padding: 19px;
-  margin-bottom: 17px;
-  box-shadow: 0 3px 12px #243b2b0c;
-}
-
-h2 {
-  font-size: 21px;
-  margin: 0 0 12px;
-}
-
-.subtitle {
-  color: var(--muted);
-  font: 11px Arial, sans-serif;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 9px;
-}
-
-.instructions {
-  font: 13px/1.65 Arial, sans-serif;
-  color: #6f786f;
-}
-
-.center { text-align: center; }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 9px;
-  text-align: center;
-}
-
-.stat {
-  background: #f4f5ef;
-  border-radius: 9px;
-  padding: 12px 5px;
-}
-
-.stat strong {
-  display: block;
-  font-size: 25px;
-  color: var(--green);
-  overflow-wrap: anywhere;
-}
-
-.stat span {
-  font: 10px Arial, sans-serif;
-  color: #758078;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.player-row {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-input {
-  min-width: 0;
-  flex: 1;
-  border: 1px solid #d7d9cf;
-  border-radius: 7px;
-  padding: 12px;
-  font-size: 15px;
-}
-
-button {
-  cursor: pointer;
-  border: 0;
-  border-radius: 7px;
-  padding: 12px 16px;
-  font-weight: bold;
-  font-size: 13px;
-}
-
-button:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-}
-
-.primary {
-  background: var(--green);
-  color: white;
-}
-
-.secondary {
-  background: #e9eee7;
-  color: var(--green);
-}
-
-.gold {
-  background: var(--gold);
-  color: #342b19;
-}
-
-.danger {
-  background: #f3e5e2;
-  color: #923c36;
-}
-
-.board {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 9px;
-  max-width: 390px;
-  margin: 18px auto;
-}
-
-.tile {
-  aspect-ratio: 1;
-  border: 2px solid #dedbcc;
-  border-radius: 10px;
-  background: #f7f5ee;
-  color: var(--green);
-  font-size: clamp(27px, 7vw, 39px);
-  font-weight: bold;
-  box-shadow: 0 3px 0 #d6d1c5;
-  padding: 0;
-}
-
-.tile.selected {
-  background: var(--green2);
-  color: white;
-  border-color: var(--gold);
-  transform: translateY(2px);
-}
-
-.current-word {
-  text-align: center;
-  min-height: 42px;
-  font-size: 27px;
-  letter-spacing: 5px;
-  color: var(--green);
-  font-weight: bold;
-  padding: 7px;
-}
-
-.action-row {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.action-row button { min-width: 95px; }
-
-.timer {
-  text-align: center;
-  font-size: 36px;
-  font-weight: bold;
-  color: var(--green);
-  margin: 8px 0;
-}
-
-.timer.warning { color: var(--red); }
-
-.progress {
-  height: 7px;
-  background: #e8e9e0;
-  border-radius: 9px;
-  overflow: hidden;
-  margin-top: 8px;
-}
-
-.progress-bar {
-  height: 100%;
-  background: var(--green2);
-  width: 100%;
-  transition: width .3s linear;
-}
-
-.word-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: 12px;
-}
-
-.word-chip {
-  background: #edf2e9;
-  color: var(--green);
-  padding: 7px 10px;
-  border-radius: 5px;
-  font: bold 12px Arial, sans-serif;
-}
-
-.leaderboard-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  border-bottom: 1px solid #ecece5;
-  padding: 10px 2px;
-  font: 13px Arial, sans-serif;
-}
-
-.leaderboard-row strong { color: var(--green); }
-
-.message {
-  text-align: center;
-  font: 13px Arial, sans-serif;
-  min-height: 22px;
-  color: var(--red);
-  margin: 9px 0;
-}
-
-.dictionary-status {
-  border-radius: 7px;
-  padding: 10px;
-  background: #f0f3ec;
-  font: 12px Arial, sans-serif;
-  color: var(--green);
-  text-align: center;
-  margin: 12px 0;
-}
-
-.dictionary-status.error {
-  background: #f8e9e6;
-  color: var(--red);
-}
-
-.rules-box {
-  background: #f5f5ef;
-  border-radius: 9px;
-  padding: 14px;
-  margin: 14px 0;
-  font: 14px/1.8 Arial, sans-serif;
-}
-
-.rules-box strong { color: var(--green); }
-
-.rule-note {
-  border-left: 3px solid var(--gold);
-  padding: 10px 12px;
-  background: #faf6eb;
-  font: italic 13px/1.6 Arial, sans-serif;
-  margin: 15px 0;
-}
-
-.hidden { display: none !important; }
-
-.full-button {
-  width: 100%;
-  margin-top: 10px;
-}
-
-footer {
-  text-align: center;
-  color: #899188;
-  font: 10px Arial, sans-serif;
-  padding: 20px;
-  letter-spacing: 1px;
-}
-
-@media(max-width:400px) {
-  main { padding: 15px 10px 35px; }
-  .board { gap: 6px; }
-  .tile { border-radius: 7px; }
-}
+:root{--paper:#f8f4ea;--white:#fffdf8;--ink:#21362d;--muted:#667568;--green:#174b39;--deep:#12372c;--gold:#d7b467;--red:#a74239;--line:#e2d9c7;--shadow:0 8px 24px #243c2710;--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 15% 0,#e8e2cf 0,transparent 40%),var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;touch-action:manipulation;border:1px solid transparent;border-radius:11px;padding:11px 15px;font-weight:750;line-height:1.2;transition:background .15s,transform .15s;color:var(--ink)}
+button:hover:not(:disabled){filter:brightness(1.05)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.48;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c28c3a;outline-offset:3px}
+input,select,textarea{min-width:0;border:1px solid #c9c9b8;background:#fff;color:var(--ink);padding:11px 12px;border-radius:10px;width:100%}
+textarea{resize:vertical}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.13}
+h2{font-size:clamp(24px,5vw,32px)}
+h3{font-size:22px}
+p+p{margin-top:10px}
+small,.muted{color:var(--muted);font-size:13px}
+button.primary{background:var(--green);color:white;box-shadow:0 2px 0 #0d3025}
+button.gold{background:var(--gold);color:#302815;box-shadow:0 2px 0 #a98643}
+button.secondary{background:#e8eee6;border-color:#d5dfd3;color:var(--deep)}
+button.outline{background:transparent;border-color:var(--line)}
+button.danger{background:#f7e7e2;color:#8d392f;border-color:#ead2c9}
+button.wide{width:100%}
+header{background:var(--deep);color:var(--paper);border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
+header:before,header:after{content:"✳";position:absolute;top:-65px;color:#ffffff0c;font-size:220px;line-height:1;pointer-events:none}
+header:before{left:-55px}header:after{right:-55px}
+.hero{max-width:920px;padding:27px 18px 26px;text-align:center;margin:auto;position:relative;z-index:1}
+.brand-mark{font-size:26px;display:inline-block;margin-bottom:4px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#e5c580}
+h1{font-size:clamp(35px,7vw,58px);margin:9px 0;letter-spacing:-.04em}
+.hero p{color:#efe2c4;font-family:Georgia,serif;font-style:italic;font-size:clamp(15px,2.8vw,19px)}
+.hero .motto{font:600 12px/1.5 system-ui;color:#fff9e8;margin-top:10px}
+body.playing .hero{padding:10px 12px 12px}
+body.playing .brand-mark,body.playing .eyebrow,body.playing .hero p,body.playing .brand-break{display:none}
+body.playing h1{font-size:clamp(22px,4.5vw,32px);margin:0}
+main{max-width:870px;margin:auto;padding:20px 16px 32px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:14px}
+.flex{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.stack{display:grid;gap:12px}
+.subhead{margin-bottom:12px}
+.lede{font-size:17px;color:#475d50;max-width:650px}
+.callout{padding:13px 14px;background:#f5ecd7;border-left:4px solid var(--gold);border-radius:8px;font-size:14px}
+.rule-list{padding-left:24px;margin:13px 0 16px;display:grid;gap:7px}
+.rule-list li::marker{color:var(--green);font-weight:bold}
+.score-table{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.score-table div{background:#edf1e8;border-radius:8px;text-align:center;padding:8px 3px}
+.score-table strong{display:block;font:700 24px Georgia,serif;color:var(--green)}
+.score-table small{font-size:11px}
+.notice{padding:12px;background:#edf1e8;border-radius:10px;font-size:13px;color:var(--green);overflow-wrap:anywhere}
+.notice.error{color:#8d342d;background:#f9e7e3}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.field-label{display:block;font-size:12px;font-weight:800;color:#455d4d;margin:0 0 5px}
+.choices{display:grid;grid-template-columns:1fr;gap:8px}
+.choice{position:relative;display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:13px;background:#fffefa;cursor:pointer;color:var(--ink)}
+.choice:focus-within{outline:2px solid var(--gold)}
+.choice input{width:auto;accent-color:var(--green);flex:none}
+.choice:has(input:checked){background:#edf4e9;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.choice span{display:block}
+.choice .choice-title{font-weight:800}
+.choice .choice-detail{font-size:12px;color:var(--muted);line-height:1.35;margin-top:3px}
+.mode-icon{font-size:24px}
+.switch{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:650;cursor:pointer}
+.switch input{width:auto;accent-color:var(--green)}
+#game{max-width:600px;margin:auto}
+#game .panel{padding:15px}
+.play-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.play-head strong{font-size:15px;overflow-wrap:anywhere}
+.play-head small{display:block}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{background:#edf1e8;border-radius:12px;text-align:center;padding:8px 3px;min-width:0}
+.stat strong{display:block;font:700 29px/1.12 Georgia,serif;color:var(--green);overflow-wrap:anywhere}
+.stat small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.stat.warning strong{color:var(--red)}
+.time-track{height:7px;background:#dfe4d9;border-radius:9px;overflow:hidden}
+#timeBar{height:100%;width:100%;background:var(--green);transition:width .15s linear}
+#timeBar.warning{background:var(--red)}
+.board{max-width:365px;margin:13px auto 10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.tile{aspect-ratio:1;display:grid;place-items:center;background:#f4efdf;border:1.5px solid #d1c8b2;color:var(--deep);border-radius:12px;box-shadow:0 3px 0 #c7bea8;padding:0;font:700 clamp(29px,8vw,43px)/1 Georgia,serif;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.tile.selected{background:var(--green);border-color:var(--green);color:white;box-shadow:0 3px 0 #133829}
+.tile.last{background:#29674c;outline:2px solid var(--gold);outline-offset:-4px}
+.tile .step{position:absolute;top:5px;left:7px;color:inherit;font:700 10px system-ui}
+.tile:not(.selected) .step{display:none}
+.word-display{text-align:center;min-height:37px;font:700 clamp(20px,5.6vw,30px)/1.2 Georgia,serif;color:var(--green);letter-spacing:.07em;overflow-wrap:anywhere;padding:4px 0}
+.actions{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:7px}
+#feedback{min-height:40px;text-align:center;font-size:13px;line-height:1.25;display:grid;place-items:center;margin:7px 0 0;color:var(--muted)}
+#feedback.good{color:var(--green);font-weight:700}
+#feedback.bad{color:var(--red)}
+.typed{display:flex;gap:7px;margin-top:7px}
+.typed input{text-transform:uppercase;font-size:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;max-height:185px;overflow:auto;padding:3px 0}
+.chip{background:#e8eee4;border-radius:7px;padding:6px 9px;font-size:13px;font-weight:650;color:var(--green)}
+.chip b{font-size:11px;color:#667568;margin-left:4px}
+.result-hero{padding:20px 15px;text-align:center;background:var(--deep);border-radius:14px;color:var(--paper)}
+.result-hero h2{font-size:30px;margin:6px 0}
+.result-points{font:700 67px/.95 Georgia,serif;color:#f4d993;margin:10px 0}
+.result-hero p{color:#e8d8b8}
+.result-hero .eyebrow{color:#f4d993}
+.result-hero .detail{font-family:system-ui;font-size:13px}
+.award-list{display:grid;gap:7px;margin-top:10px}
+.award{display:flex;align-items:center;gap:10px;padding:9px 10px;background:#f2eddf;border-radius:9px;font-size:14px}
+.award strong{display:block}
+.award small{display:block}
+.award-icon{font-size:25px}
+.list{display:grid;gap:0}
+.rank-row{display:grid;grid-template-columns:35px 1fr auto;gap:8px;padding:10px 2px;border-bottom:1px solid #e9e3d6;align-items:center;font-size:14px}
+.rank-row:last-child{border-bottom:0}
+.rank-row strong{color:var(--green)}
+.rank-row span{overflow-wrap:anywhere}
+.rank-num{text-align:center;font-size:19px}
+details{border-top:1px solid var(--line);padding:11px 0 0;margin-top:10px}
+summary{cursor:pointer;font-weight:750;color:var(--deep)}
+#missedList{margin-top:12px}
+#partyNotice{font-size:13px}
+footer{max-width:870px;margin:auto;text-align:center;color:#687769;font-size:12px;padding:0 20px 28px}
+footer p{max-width:620px;margin:auto}
+footer .fine{margin-top:10px;font-size:11px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:10;background:var(--deep);color:white;padding:10px 17px;max-width:92vw;border-radius:10px;font-size:14px;text-align:center;box-shadow:var(--shadow)}
+.confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}
+.confetti i{position:absolute;top:-18px;width:8px;height:12px;animation:fall 1.8s ease-in forwards;transform:rotate(0deg)}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(600deg);opacity:.1}}
+@media(max-width:630px){.setup-grid{grid-template-columns:1fr}.panel{padding:16px}main{padding:12px 10px 24px}.score-table{grid-template-columns:repeat(3,1fr)}.board{max-width:min(88vw,340px)}.tile{border-radius:10px}.hero{padding:22px 12px}.actions button{padding:11px 7px}.typed button{padding:10px}.play-head button{padding:8px 10px}.hud{margin:9px 0}.stat strong{font-size:26px}}
+@media(max-height:760px) and (max-width:600px){body.playing main{padding:8px}body.playing .board{max-width:min(72vw,300px);gap:6px;margin:9px auto 7px}body.playing .panel{padding:10px}body.playing .hud{margin:6px 0}body.playing .tile{font-size:32px}body.playing .stat{padding:6px 3px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.confetti{display:none}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="eyebrow">The Official Caplinger Family Competition</div>
-  <h1>🎄 Caplinger<br>Mistletoe Mix-Up</h1>
-  <div class="slogan">
-    "Prove you're the smartest one in the room.
-    Again. We dare you."
-  </div>
-  <div class="tagline">
-    Big brains. Bigger egos. Questionable vocabulary.
+  <div class="hero">
+    <div class="brand-mark" aria-hidden="true">🎄</div>
+    <div class="eyebrow">The unofficial Caplinger family championship</div>
+    <h1>Caplinger<br class="brand-break"> Mistletoe Mixup</h1>
+    <p>Big brains. Bigger egos. Questionable vocabulary.</p>
+    <p class="motto">Finally, a competitive outlet for all those hours Dave spends on the toilet playing Words With Friends.</p>
   </div>
 </header>
-
 <main>
-
-<!-- RULES SCREEN: FIRST THING PLAYERS SEE -->
-
-<section class="panel" id="rulesScreen">
-
-  <div class="subtitle">Before you embarrass yourself</div>
-  <h2>Welcome to the Family Word Games.</h2>
-
-  <p class="instructions">
-    It's the holiday season. The food is questionable,
-    the family opinions are strong, and apparently
-    everybody thinks they're a genius.
-  </p>
-
-  <div class="rule-note">
-    "We're not saying this game will expose who's
-    actually intelligent. We're just saying the
-    leaderboard won't lie."
+<section id="rules" class="panel stack">
+  <h2>Before you embarrass yourself...</h2>
+  <p class="lede">16 letters. A ticking clock. A lifetime of bragging rights. The dictionary is final. Dave is not.</p>
+  <div class="callout"><strong>How to play</strong>
+    <ol class="rule-list">
+      <li>Find real words by connecting touching letters, including diagonals.</li>
+      <li>Tap or drag across tiles; each tile may only be used once per word. Or type a word and let the game check whether a valid path exists.</li>
+      <li>Submit your word to earn points. Repeated words earn nothing.</li>
+      <li>Words must be in the game's dictionary and satisfy the minimum length for your difficulty.</li>
+      <li>Choose Daily Challenge, Family Party or Practice. No Googling. No bathroom consultations.</li>
+    </ol>
   </div>
-
-  <h2>📖 Official Rules</h2>
-
-  <div class="rules-box">
-    <strong>1. Find the words.</strong><br>
-    You have 90 seconds to find as many words as possible
-    using the 4×4 letter board.
-
-    <br><br>
-    <strong>2. Connect your letters.</strong><br>
-    Letters must touch horizontally, vertically,
-    or diagonally.
-
-    <br><br>
-    <strong>3. No cheating.</strong><br>
-    You cannot use the same tile twice in a single word.
-
-    <br><br>
-    <strong>4. Real words only.</strong><br>
-    Words must contain at least 3 letters and be in
-    the game's English dictionary. No proper names,
-    abbreviations, or made-up nonsense.
-
-    <br><br>
-    <strong>5. No repeats.</strong><br>
-    Each word can only score once per turn.
-
-    <br><br>
-    <strong>6. Everyone gets the same board.</strong><br>
-    The daily board is shared by everyone playing
-    on the same date.
+  <h3>Points per word</h3>
+  <div class="score-table">
+    <div><strong>1</strong><small>3 letters</small></div><div><strong>2</strong><small>4 letters</small></div><div><strong>4</strong><small>5 letters</small></div><div><strong>6</strong><small>6 letters</small></div><div><strong>10</strong><small>7 letters</small></div><div><strong>15</strong><small>8+ letters</small></div>
   </div>
-
-  <h2>🏆 Scoring</h2>
-
-  <div class="stats">
-    <div class="stat"><strong>1</strong><span>3 letters</span></div>
-    <div class="stat"><strong>2</strong><span>4 letters</span></div>
-    <div class="stat"><strong>4</strong><span>5 letters</span></div>
-  </div>
-
-  <div class="stats" style="margin-top:9px">
-    <div class="stat"><strong>6</strong><span>6 letters</span></div>
-    <div class="stat"><strong>10</strong><span>7 letters</span></div>
-    <div class="stat"><strong>15</strong><span>8+ letters</span></div>
-  </div>
-
-  <div class="rule-note">
-    Bonus rule: Arguing that a word is real does not
-    automatically make it real. The dictionary decides.
-    You are welcome to complain to management.
-    Management does not care.
-  </div>
-
-  <div class="dictionary-status" id="dictionaryStatus">
-    Loading the official word dictionary...
-  </div>
-
-  <button class="gold full-button" id="enterButton"
-    onclick="enterGame()" disabled>
-    Loading Dictionary...
-  </button>
-
-  <p class="instructions center">
-    By continuing, you acknowledge that losing may
-    negatively affect your holiday reputation.
-  </p>
-
+  <p class="muted">The dictionary is broad and may include obscure words. Management will accept complaints in writing, then promptly disregard them.</p>
+  <div id="dictionaryStatus" class="notice" role="status">Loading the dictionary... please remain seated. Dave certainly is.</div>
+  <button id="retryDictionary" class="secondary" hidden>Retry dictionary</button>
+  <button id="enterButton" class="gold wide" disabled>I accept my fate. Let's play!</button>
 </section>
 
-<!-- MAIN GAME -->
-
-<div id="gameScreen" class="hidden">
-
-  <section class="panel">
-    <div class="subtitle">Today's family challenge</div>
-    <h2 id="dateDisplay">Daily Grid</h2>
-
-    <div class="stats">
-      <div class="stat">
-        <strong id="playerScore">0</strong>
-        <span>Points</span>
+<section id="lobby" hidden>
+  <div class="panel stack">
+    <div class="flex spread"><h2>Choose your battlefield</h2><button id="viewRules" class="outline">Rules</button></div>
+    <div class="setup-grid">
+      <div class="stack">
+        <div>
+          <label class="field-label" for="playerName">Your name</label>
+          <input id="playerName" maxlength="24" placeholder="Enter your name" autocomplete="off">
+        </div>
+        <div>
+          <span class="field-label">Game mode</span>
+          <div class="choices" role="group" aria-label="Game mode">
+            <label class="choice"><input type="radio" name="mode" value="daily" checked><span class="mode-icon">📅</span><span><span class="choice-title">Daily Challenge</span><span class="choice-detail">Same puzzle for everyone today. One official start per difficulty on this device.</span></span></label>
+            <label class="choice"><input type="radio" name="mode" value="party"><span class="mode-icon">🎁</span><span><span class="choice-title">Family Party</span><span class="choice-detail">Pass one device around. Same board for each contestant, answers hidden until the host ends the round.</span></span></label>
+            <label class="choice"><input type="radio" name="mode" value="practice"><span class="mode-icon">🧠</span><span><span class="choice-title">Unlimited Practice</span><span class="choice-detail">A fresh board each time. For people who aren't getting enough bathroom practice.</span></span></label>
+          </div>
+        </div>
       </div>
-      <div class="stat">
-        <strong id="wordCount">0</strong>
-        <span>Words</span>
-      </div>
-      <div class="stat">
-        <strong id="timeDisplay">90</strong>
-        <span>Seconds</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="subtitle">Who's about to talk a big game?</div>
-    <h2 id="playerHeading">Enter Player Name</h2>
-
-    <div class="player-row">
-      <input id="playerName" maxlength="20"
-        placeholder="Enter your name">
-      <button class="primary" id="startButton"
-        onclick="startGame()">Start Turn</button>
-    </div>
-
-    <p class="instructions center">
-      Pass the device to the next player after each turn.
-    </p>
-  </section>
-
-  <section class="panel">
-    <div class="subtitle">The battlefield</div>
-
-    <div class="timer" id="timer">1:30</div>
-
-    <div class="progress">
-      <div class="progress-bar" id="timerBar"></div>
-    </div>
-
-    <div class="board" id="board"></div>
-
-    <div class="current-word" id="currentWord">—</div>
-
-    <div class="action-row">
-      <button class="secondary" id="undoButton"
-        onclick="undoLetter()" disabled>Undo</button>
-
-      <button class="primary" id="submitButton"
-        onclick="submitWord()" disabled>Submit</button>
-
-      <button class="danger" id="clearButton"
-        onclick="clearSelection()" disabled>Clear</button>
-    </div>
-
-    <div class="message" id="message">
-      Waiting for the next genius.
-    </div>
-
-    <p class="instructions center">
-      Connect touching letters. Diagonals count.
-      Each tile can only be used once per word.
-    </p>
-  </section>
-
-  <section class="panel">
-    <div class="subtitle">Your intellectual achievements</div>
-    <h2>Words Found</h2>
-    <div class="word-list" id="wordList">
-      <span class="instructions">Nothing to brag about yet.</span>
-    </div>
-  </section>
-
-  <section class="panel hidden" id="resultsPanel">
-    <div class="subtitle">Your moment of truth</div>
-    <h2 id="resultsHeading">Turn Complete!</h2>
-
-    <div class="stats">
-      <div class="stat">
-        <strong id="finalScore">0</strong>
-        <span>Points</span>
-      </div>
-      <div class="stat">
-        <strong id="finalWords">0</strong>
-        <span>Words</span>
-      </div>
-      <div class="stat">
-        <strong id="longestWord">—</strong>
-        <span>Longest</span>
+      <div class="stack">
+        <div>
+          <span class="field-label">Difficulty</span>
+          <div class="choices" role="group" aria-label="Difficulty">
+            <label class="choice"><input type="radio" name="difficulty" value="casual"><span class="mode-icon">❄️</span><span><span class="choice-title">Christmas Casual</span><span class="choice-detail">120 seconds · 3+ letters</span></span></label>
+            <label class="choice"><input type="radio" name="difficulty" value="standard" checked><span class="mode-icon">🏆</span><span><span class="choice-title">Caplinger Competitive</span><span class="choice-detail">90 seconds · 3+ letters</span></span></label>
+            <label class="choice"><input type="radio" name="difficulty" value="dave"><span class="mode-icon">🚽</span><span><span class="choice-title">Dave Mode</span><span class="choice-detail">60 seconds · 4+ letters. Years of Words With Friends bathroom training recommended.</span></span></label>
+          </div>
+        </div>
+        <label class="switch"><input type="checkbox" id="sound"> Play optional sound effects</label>
       </div>
     </div>
+    <div id="lobbyNotice" class="notice" role="status"></div>
+    <button id="startButton" class="primary wide">Start my turn</button>
+    <button id="endPartyLobby" class="secondary wide" hidden>End party round &amp; reveal answers</button>
+  </div>
+  <div class="setup-grid">
+    <section class="panel stack">
+      <div><h3>🏆 The family pecking order</h3><small id="leaderboardCaption"></small></div>
+      <div id="leaderboard" class="list"></div>
+    </section>
+    <section class="panel stack">
+      <div><h3>Personal stats</h3><small>Saved on this device · all completed modes</small></div>
+      <div id="profileStats"></div>
+      <div id="profileAwards" class="award-list"></div>
+    </section>
+  </div>
+</section>
 
-    <p class="instructions center" id="resultsMessage"></p>
-
-    <button class="gold full-button"
-      onclick="nextPlayer()">Next Player →</button>
-  </section>
-
-  <section class="panel">
-    <div class="subtitle">The family pecking order</div>
-    <h2>🏆 Holiday Leaderboard</h2>
-
-    <div id="leaderboard">
-      <p class="instructions">No scores yet. Plenty of opportunity to disappoint.</p>
+<section id="game" hidden>
+  <div class="panel">
+    <div class="play-head">
+      <div><strong id="playingName"></strong><small id="playingMode"></small></div>
+      <button id="quitButton" class="outline">End turn</button>
     </div>
+    <div class="hud">
+      <div class="stat" id="timerStat"><strong id="time">1:30</strong><small>Time left</small></div>
+      <div class="stat"><strong id="score">0</strong><small>Points</small></div>
+      <div class="stat"><strong id="wordCount">0</strong><small>Words</small></div>
+    </div>
+    <div class="time-track" aria-hidden="true"><div id="timeBar"></div></div>
+    <div id="board" class="board" aria-label="Letter board"></div>
+    <div id="currentWord" class="word-display" aria-label="Selected word">—</div>
+    <div class="actions">
+      <button id="undoButton" class="secondary" disabled>Undo</button>
+      <button id="submitButton" class="primary" disabled>Submit word</button>
+      <button id="clearButton" class="secondary" disabled>Clear</button>
+    </div>
+    <form class="typed" id="typedForm">
+      <input id="typedWord" maxlength="16" placeholder="Or type a word" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Type a word">
+      <button class="outline" type="submit">Enter</button>
+    </form>
+    <div id="feedback" role="status" aria-live="polite"></div>
+    <p class="muted" style="text-align:center">Tap or swipe. Submit when ready. No tile may be reused.</p>
+  </div>
+  <div class="panel">
+    <div class="flex spread subhead"><h3>Words found</h3><small>Receipts for your bragging</small></div>
+    <div id="foundWords" class="chips"></div>
+  </div>
+</section>
 
-    <button class="secondary full-button"
-      onclick="resetScores()">Reset Today's Leaderboard</button>
+<section id="results" hidden>
+  <div class="panel stack">
+    <div class="result-hero">
+      <div class="eyebrow" id="resultPlayer"></div>
+      <div class="result-points" id="resultPoints"></div>
+      <div class="detail">POINTS</div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultRoast"></p>
+    </div>
+    <div class="hud">
+      <div class="stat"><strong id="resultWords"></strong><small>Words</small></div>
+      <div class="stat"><strong id="resultLongest"></strong><small>Longest (letters)</small></div>
+      <div class="stat"><strong id="resultTime"></strong><small>Time used</small></div>
+    </div>
+    <div id="resultAwardsSection" hidden><h3>Unnecessary achievements</h3><div id="resultAwards" class="award-list"></div></div>
+    <div class="flex">
+      <button id="shareButton" class="gold" style="flex:1">Share results</button>
+      <button id="copyButton" class="secondary" style="flex:1">Copy results</button>
+    </div>
+    <div id="shareFallback" hidden><label for="shareText" class="field-label">Copy this message manually</label><textarea id="shareText" rows="7" readonly></textarea></div>
+    <div id="revealSection">
+      <details id="wordReveal">
+        <summary>Reveal the missed words (spoilers!)</summary>
+        <p id="solutionStats" class="muted" style="margin-top:9px"></p>
+        <div id="missedList" class="chips"></div>
+      </details>
+    </div>
+    <div id="partyNotice" class="notice" hidden>Pass the device to the next contestant. Answers remain secret until the party round ends.</div>
+    <button id="nextButton" class="primary wide">Back to game selection</button>
+    <button id="endPartyResults" class="secondary wide" hidden>End party round &amp; reveal answers</button>
+  </div>
+  <section class="panel stack">
+    <h3>🏆 Leaderboard</h3>
+    <small id="resultBoardCaption"></small>
+    <div id="resultLeaderboard" class="list"></div>
   </section>
+  <section id="resultFoundSection" class="panel">
+    <h3 class="subhead">Words you found</h3>
+    <div id="resultFound" class="chips"></div>
+  </section>
+</section>
 
-  <button class="secondary full-button"
-    onclick="showRules()">View Rules Again</button>
-
-</div>
-
+<section id="partyFinal" hidden>
+  <div class="panel stack">
+    <h2>Party round complete</h2>
+    <p class="lede">The family hierarchy has been determined. At least until somebody demands a rematch.</p>
+    <div id="partyFinalLeaderboard" class="list"></div>
+    <button id="shareParty" class="gold wide">Copy party standings</button>
+    <div id="partyShareFallback" hidden><label for="partyShareText" class="field-label">Copy the standings manually</label><textarea id="partyShareText" rows="7" readonly></textarea></div>
+    <details><summary>Reveal all possible words (spoilers!)</summary><p id="partySolutionStats" class="muted" style="margin-top:9px"></p><div id="partySolutionList" class="chips" style="margin-top:10px"></div></details>
+    <button id="newPartyButton" class="primary wide">Return to game selection</button>
+  </div>
+</section>
 </main>
-
-<footer>
-  CAPLINGER MISTLETOE MIX-UP ·
-  MAY THE BEST WORD NERD WIN
+<footer id="footer">
+  <p><strong>Official Caplinger disclaimer:</strong> We accept no responsibility for damaged egos, ruined holiday dinners, or Dave's increasingly suspicious bathroom occupancy. All disputes will be settled by Grandma.</p>
+  <p class="fine">Unofficially sponsored by absolutely nobody. Version 2.0 · Made for family game night.</p>
 </footer>
-
+<div id="toast" role="status" hidden></div>
 <script>
-
-// ==========================================
-// CAPLINGER MISTLETOE MIX-UP
-// ==========================================
-
-// DICTIONARY FILE:
-// Place words.txt in the SAME repository folder
-// as index.html. One English word per line.
-
-let WORDS = new Set();
-let dictionaryReady = false;
-
-async function loadDictionary() {
-  const status = document.getElementById("dictionaryStatus");
-  const enterButton = document.getElementById("enterButton");
-
-  try {
-    const response = await fetch("./words.txt", {
-      cache: "no-store"
-    });
-
-    if (!response.ok) {
-      throw new Error("Could not find words.txt");
+"use strict";
+const $=id=>document.getElementById(id);
+const SITE="https://jfrase14.github.io/Caplinger-Mistletoe-Mixup/";
+const CONFIG={
+  casual:{name:"Christmas Casual",seconds:120,min:3},
+  standard:{name:"Caplinger Competitive",seconds:90,min:3},
+  dave:{name:"Dave Mode",seconds:60,min:4}
+};
+const MODES={daily:"Daily Challenge",party:"Family Party",practice:"Unlimited Practice"};
+const STORAGE="caplinger-mistletoe-v2";
+const AWARDS=[
+  {id:"dave",icon:"🚽",name:"The Dave Special",desc:"Find 20 words in one turn.",test:r=>r.words.length>=20},
+  {id:"porcelain",icon:"🧻",name:"Porcelain Prodigy",desc:"Find a word with at least 8 letters.",test:r=>r.longest>=8},
+  {id:"showoff",icon:"🎅",name:"Santa's Little Show-Off",desc:"Find 5 words in the first 15 seconds.",test:r=>r.fast>=5},
+  {id:"weapon",icon:"🧠",name:"Weaponized Vocabulary",desc:"Score at least 50 points.",test:r=>r.score>=50},
+  {id:"wrong",icon:"🤡",name:"Confidently Incorrect",desc:"Submit at least 5 distinct invalid guesses.",test:r=>r.invalid>=5},
+  {id:"sloth",icon:"🦥",name:"Christmas Sloth",desc:"Find fewer than 3 words in a turn.",test:r=>r.words.length<3},
+  {id:"throne",icon:"👑",name:"Throne Usurper",desc:"Beat the previous local record for this mode and difficulty.",test:r=>r.record},
+  {id:"knowall",icon:"📚",name:"Nobody Likes a Know-It-All",desc:"Find 30 words in one turn.",test:r=>r.words.length>=30}
+];
+const JOKES={
+  start:["Somewhere, Dave is locking the bathroom door.","No pressure. Just your entire family reputation.","The clock is ticking. The ego is fragile.","Years of bathroom training come down to this."],
+  good:["Don't get cocky.","The family group chat is trembling.","Congratulations. Your education wasn't entirely wasted.","Dave is checking his Words With Friends stats.","Annoyingly impressive.","Grandma might give you an extra cookie."],
+  bad:["Nice try, Shakespeare.","Making up words is not a personality trait.","The dictionary has filed a formal complaint.","Not even Dave could talk his way into points for that."],
+  dup:["We heard you the first time, Shakespeare.","No double dipping. This isn't the holiday snack table.","Repeating yourself isn't a strategy."],
+  time:["PANIC. Dave has probably already found forty words.","Ten seconds! That's barely a Dave bathroom warm-up.","Quick! Your ego is on the line."]
+};
+let dictionary=new Set(),wordArray=[],wordMasks=new Uint32Array(0),ready=false,loading=false;
+let session=null,party=null,lastResult=null,finalParty=null,toastTimer=0,audioContext=null,preparing=false;
+let storageAvailable=true;
+function emptyState(){return {games:[],dailyStarts:[],awards:[],lastName:"",sound:false,party:null};}
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE); if(!raw)return emptyState();
+    const s=JSON.parse(raw);
+    return {games:Array.isArray(s.games)?s.games.filter(g=>g&&typeof g.name==="string"&&Number.isFinite(g.score)&&Array.isArray(g.words)):[],
+      dailyStarts:Array.isArray(s.dailyStarts)?s.dailyStarts:[],
+      awards:Array.isArray(s.awards)?s.awards:[],
+      lastName:typeof s.lastName==="string"?s.lastName:"",sound:!!s.sound,party:s.party||null};
+  }catch(e){storageAvailable=false;return emptyState();}
+}
+let state=loadState();
+function saveState(){try{if(ready)state.party=party?{id:party.id,difficulty:party.difficulty,letters:party.puzzle.letters,results:party.results}:null;localStorage.setItem(STORAGE,JSON.stringify(state));storageAvailable=true;}catch(e){storageAvailable=false;toast("Browser storage unavailable. Scores will only last until this page closes.");}}
+function playerKey(name){return name.trim().toLocaleLowerCase("en-US");}
+function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
+function dateLabel(key){const [y,m,d]=key.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"});}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function toast(message){clearTimeout(toastTimer);$("toast").textContent=message;$("toast").hidden=false;toastTimer=setTimeout(()=>$("toast").hidden=true,3200);}
+function showScreen(id){
+  ["rules","lobby","game","results","partyFinal"].forEach(k=>$(k).hidden=k!==id);
+  document.body.classList.toggle("playing",id==="game");
+  $("footer").hidden=id==="game";
+  window.scrollTo(0,0);
+}
+function mask(word){let n=0;for(let i=0;i<word.length;i++)n|=1<<(word.charCodeAt(i)-97);return n;}
+async function loadDictionary(){
+  if(loading)return;
+  ready=false;loading=true;
+  $("dictionaryStatus").className="notice";
+  $("dictionaryStatus").textContent="Loading the dictionary... please remain seated. Dave certainly is.";
+  $("enterButton").disabled=true;$("retryDictionary").hidden=true;
+  try{
+    const ctl=new AbortController();
+    const timeout=setTimeout(()=>ctl.abort(),25000);
+    let response,text;
+    try{response=await fetch("./words.txt",{cache:"no-store",signal:ctl.signal});if(!response.ok)throw new Error("words.txt returned HTTP "+response.status);text=await response.text();}finally{clearTimeout(timeout);}
+    if(!text.trim())throw new Error("words.txt is empty");
+    const valid=new Set();
+    for(const line of text.split(/\r?\n/)){
+      const word=line.trim().toLowerCase();
+      if(/^[a-z]{3,16}$/.test(word))valid.add(word);
     }
-
-    const text = await response.text();
-
-    WORDS = new Set(
-      text.split(/\r?\n/)
-        .map(word => word.trim().toLowerCase())
-        .filter(word => /^[a-z]{3,}$/.test(word))
-    );
-
-    if (WORDS.size < 1000) {
-      throw new Error("Dictionary appears incomplete.");
+    if(valid.size<1000)throw new Error("Only "+valid.size+" usable words were found; check that the full dictionary was uploaded");
+    dictionary=valid;
+    wordArray=Array.from(valid);wordMasks=Uint32Array.from(wordArray,mask);
+    // Restore an unfinished pass-and-play round without exposing its answers.
+    if(state.party&&CONFIG[state.party.difficulty]&&Array.isArray(state.party.letters)&&state.party.letters.length===16&&state.party.letters.every(l=>/^[A-Z]$/.test(l))&&Array.isArray(state.party.results)){
+      const saved=state.party;
+      party={id:saved.id,difficulty:saved.difficulty,puzzle:{letters:saved.letters,solutions:solveBoard(saved.letters,CONFIG[saved.difficulty].min)},results:saved.results};
     }
-
-    dictionaryReady = true;
-
-    status.className = "dictionary-status";
-
-    status.textContent =
-      "✓ Dictionary loaded successfully: " +
-      WORDS.size.toLocaleString() +
-      " English words available.";
-
-    enterButton.disabled = false;
-    enterButton.textContent = "I Accept My Fate. Let's Play! →";
-
-  } catch(error) {
-
-    dictionaryReady = false;
-
-    status.className = "dictionary-status error";
-
-    status.textContent =
-      "Dictionary error: " + error.message +
-      ". Make sure words.txt is uploaded beside index.html.";
-
-    enterButton.disabled = true;
-    enterButton.textContent = "Dictionary Required";
-    console.error(error);
+    ready=true;$("dictionaryStatus").textContent="✓ "+dictionary.size.toLocaleString()+" dictionary entries loaded (3–16 letters). Ready for battle.";
+    $("enterButton").disabled=false;
+  }catch(e){
+    dictionary=new Set();wordArray=[];wordMasks=new Uint32Array(0);
+    $("dictionaryStatus").className="notice error";
+    $("dictionaryStatus").textContent="Dictionary unavailable: "+(e.name==="AbortError"?"loading timed out":e.message)+". Upload the full words.txt beside index.html on GitHub Pages, then retry.";
+    $("retryDictionary").hidden=false;
+  }finally{loading=false;}
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){let n=seed>>>0;return()=>{n=(n+0x6d2b79f5)>>>0;let x=n;x=Math.imul(x^(x>>>15),x|1);x^=x+Math.imul(x^(x>>>7),x|61);return((x^(x>>>14))>>>0)/4294967296;};}
+function randomSeed(){return Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);}
+function shuffle(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const NEIGHBORS=Array.from({length:16},(_,a)=>Array.from({length:16},(_,b)=>b).filter(b=>a!==b&&Math.abs((a>>2)-(b>>2))<=1&&Math.abs(a%4-b%4)<=1));
+function points(n){return n===3?1:n===4?2:n===5?4:n===6?6:n===7?10:n>=8?15:0;}
+function buildCandidate(r){
+  const v="AAAAAAAEEEEEEEEIIIIIOOOOOOUUU";
+  const c="BBCCDDDDFFGGHHHHJKLLLLMMMMNNNNNNPPPRRRRRRRSSSSSSSTTTTTTTVVWWYY";
+  const out=[],counts={};
+  const take=(pool,limit)=>{let ch;do{ch=pool[Math.floor(r()*pool.length)];}while((counts[ch]||0)>=limit);counts[ch]=(counts[ch]||0)+1;out.push(ch);};
+  const vowels=5+Math.floor(r()*2);
+  for(let i=0;i<vowels;i++)take(v,3);
+  while(out.length<16)take(c,2);
+  return shuffle(out,r);
+}
+function solveBoard(letters,min){
+  const chars=letters.map(l=>l.toLowerCase()),available=mask(chars.join(""));
+  const tally=new Uint8Array(26);chars.forEach(c=>tally[c.charCodeAt(0)-97]++);
+  // Restrict the prefix tree to words whose letters can actually fit on this board.
+  const root={};
+  for(let i=0;i<wordArray.length;i++){
+    const w=wordArray[i];if(w.length<min||(wordMasks[i]&~available)!==0)continue;
+    const counts=new Uint8Array(26);let fits=true;
+    for(let j=0;j<w.length;j++){const k=w.charCodeAt(j)-97;if(++counts[k]>tally[k]){fits=false;break;}}
+    if(!fits)continue;
+    let node=root;for(const c of w)node=node[c]||(node[c]={});node.$=w;
   }
-}
-
-// ==========================================
-// SCREEN MANAGEMENT
-// ==========================================
-
-function enterGame() {
-  if (!dictionaryReady) return;
-
-  document.getElementById("rulesScreen").classList.add("hidden");
-  document.getElementById("gameScreen").classList.remove("hidden");
-
-  document.getElementById("dateDisplay").textContent =
-    new Date().toLocaleDateString(undefined,{
-      weekday:"long",
-      month:"long",
-      day:"numeric"
-    });
-
-  renderLeaderboard();
-  document.getElementById("playerName").focus();
-}
-
-function showRules() {
-  if (running) {
-    alert("Finish your turn before leaving the battlefield.");
-    return;
+  const solutions=new Set();
+  function dfs(index,node,used){
+    const next=node[chars[index]];if(!next)return;
+    if(next.$)solutions.add(next.$);
+    const bitset=used|(1<<index);
+    for(const n of NEIGHBORS[index])if(!(bitset&(1<<n)))dfs(n,next,bitset);
   }
-
-  document.getElementById("gameScreen").classList.add("hidden");
-  document.getElementById("rulesScreen").classList.remove("hidden");
+  for(let i=0;i<16;i++)dfs(i,root,0);
+  return solutions;
 }
-
-// ==========================================
-// DAILY LETTER BOARD
-// ==========================================
-
-const TURN_LENGTH = 90;
-const letters = makeBoard();
-
-function dateKey() {
-  const d = new Date();
-
-  return d.getFullYear() + "-" +
-    String(d.getMonth()+1).padStart(2,"0") + "-" +
-    String(d.getDate()).padStart(2,"0");
-}
-
-function seededRandom(seed) {
-  let x = seed;
-
-  return function() {
-    x = (x * 1664525 + 1013904223) >>> 0;
-    return x / 4294967296;
-  };
-}
-
-function makeBoard() {
-  const key = dateKey();
-  let seed = 0;
-
-  for (let i=0; i<key.length; i++) {
-    seed = (seed * 31 + key.charCodeAt(i)) >>> 0;
+function makePuzzle(seed,min){
+  const r=rng(hash("caplinger-v2|"+seed));let best=null,bestScore=-1;
+  // Deterministic quality check: avoid boards with almost no playable words.
+  for(let n=0;n<7;n++){
+    const letters=buildCandidate(r),solutions=solveBoard(letters,min);
+    const long=Array.from(solutions).filter(w=>w.length>=5).length;
+    const quality=solutions.size+long*2;
+    if(quality>bestScore){best={letters,solutions};bestScore=quality;}
+    if(solutions.size>=65&&long>=14)break;
   }
-
-  const random = seededRandom(seed);
-
-  const pool =
-    "AAAAAAAEEEEEEEIIIIIOOOOOUUUU" +
-    "BBBBCCDDDFFFFGGGHHHJKLLLMMMM" +
-    "NNNNRRRRSSSSTTTTTTVVWWYY";
-
-  let result = [];
-
-  for (let i=0; i<16; i++) {
-    result.push(pool[Math.floor(random()*pool.length)]);
-  }
-
-  for (let i=result.length-1; i>0; i--) {
-    const j=Math.floor(random()*(i+1));
-    [result[i],result[j]]=[result[j],result[i]];
-  }
-
-  return result;
+  return best;
 }
-
-// ==========================================
-// GAME STATE
-// ==========================================
-
-let selected = [];
-let foundWords = new Set();
-let score = 0;
-let seconds = TURN_LENGTH;
-let running = false;
-let timerInterval = null;
-let currentPlayer = "";
-
-const board = document.getElementById("board");
-
-// ==========================================
-// BUILD BOARD
-// ==========================================
-
-function buildBoard() {
-  board.innerHTML = "";
-
-  letters.forEach((letter,index)=>{
-    const tile=document.createElement("button");
-
-    tile.className="tile";
-    tile.textContent=letter;
-    tile.id="tile-"+index;
-    tile.disabled=true;
-    tile.onclick=()=>selectLetter(index);
-
-    board.appendChild(tile);
+function findPath(letters,word){
+  const upper=word.toUpperCase();
+  function dfs(i,at,used,path){
+    if(letters[i]!==upper[at])return null;
+    const nextPath=path.concat(i);
+    if(at===upper.length-1)return nextPath;
+    const bits=used|(1<<i);
+    for(const n of NEIGHBORS[i])if(!(bits&(1<<n))){const p=dfs(n,at+1,bits,nextPath);if(p)return p;}
+    return null;
+  }
+  if(!upper||upper.length>16)return null;
+  for(let i=0;i<16;i++){const p=dfs(i,0,0,[]);if(p)return p;}
+  return null;
+}
+function mode(){return document.querySelector('input[name="mode"]:checked').value;}
+function difficulty(){return document.querySelector('input[name="difficulty"]:checked').value;}
+function chosenName(){return $("playerName").value.trim();}
+function dailyKey(date,diff){return date+"|"+diff;}
+function setRadio(group,value){const input=document.querySelector('input[name="'+group+'"][value="'+value+'"]');if(input)input.checked=true;}
+function refreshLobby(){
+  const m=mode(),d=difficulty(),name=chosenName(),c=CONFIG[d],date=today();
+  let text="",disabled=!ready;
+  const activeParty=m==="party"&&party;
+  if(activeParty&&d!==party.difficulty){setRadio("difficulty",party.difficulty);return refreshLobby();}
+  document.querySelectorAll('input[name="difficulty"]').forEach(el=>el.disabled=!!activeParty);
+  $("endPartyLobby").hidden=!activeParty;
+  if(m==="daily"){
+    text="Today's puzzle: "+dateLabel(date)+" · "+c.name+". Starting uses today's official attempt for this difficulty on this browser.";
+    if(state.dailyStarts.includes(dailyKey(date,d))){text="You've already started today's "+c.name+" challenge on this browser. Try Practice or another difficulty.";disabled=true;}
+  }else if(m==="party"){
+    text=activeParty?"Party round in progress · "+party.results.length+" completed turn(s). Pass the device without peeking.":"Start a fresh party board. Each player gets one turn; the difficulty stays locked until the round ends.";
+    if(activeParty&&name&&party.results.some(r=>r.key===playerKey(name))){text="That contestant has already played this party board. No second bites at the mistletoe.";disabled=true;}
+  }else text="A fresh practice board every time. Practice scores count toward personal stats, not the family leaderboard.";
+  if(!storageAvailable)text+=" Browser storage is unavailable; progress may be temporary.";
+  $("lobbyNotice").textContent=text;$("startButton").disabled=disabled;
+  const entries=leaderboardFor(m,d,date);
+  $("leaderboardCaption").textContent=m==="practice"?"Practice scores aren't ranked.":m==="party"?"Current party round · "+c.name:dateLabel(date)+" · "+c.name+" · this device";
+  renderRanks($("leaderboard"),entries);
+  renderProfile(name);
+}
+function renderProfile(name){
+  const box=$("profileStats"),aw=$("profileAwards");box.replaceChildren();aw.replaceChildren();
+  if(!name){box.textContent="Enter your name to see your record.";return;}
+  const key=playerKey(name),g=state.games.filter(x=>x.key===key);
+  if(!g.length){box.textContent="No completed turns yet. Your reputation is intact.";return;}
+  const best=Math.max(...g.map(x=>x.score)),avg=(g.reduce((a,x)=>a+x.score,0)/g.length).toFixed(1);
+  const bestLen=Math.max(...g.map(x=>x.longest||0));
+  const dailyDates=new Set(g.filter(x=>x.mode==="daily").map(x=>x.date));
+  let streak=0;let cursor=new Date();if(!dailyDates.has(today()))cursor.setDate(cursor.getDate()-1);
+  for(let n=0;n<dailyDates.size;n++){const key=[cursor.getFullYear(),String(cursor.getMonth()+1).padStart(2,"0"),String(cursor.getDate()).padStart(2,"0")].join("-");if(!dailyDates.has(key))break;streak++;cursor.setDate(cursor.getDate()-1);}
+  const stats=[["Turns",g.length],["Best score",best],["Average score",avg],["Longest word",bestLen+" letters"],["Daily streak",streak+" day(s)"]];
+  for(const [label,value] of stats){const row=document.createElement("div");row.className="flex spread";const l=document.createElement("span");l.className="muted";l.textContent=label;const v=document.createElement("strong");v.textContent=value;row.append(l,v);box.append(row);}
+  const unlocked=new Set(state.awards.filter(x=>x.key===key).map(x=>x.id));
+  renderAwards(aw,AWARDS.filter(a=>unlocked.has(a.id)));
+}
+function leaderboardFor(m,d,date){
+  if(m==="party")return party?party.results:[];
+  if(m==="daily")return state.games.filter(x=>x.mode===m&&x.difficulty===d&&x.date===date);
+  return [];
+}
+function sortedRanks(entries){return [...entries].sort((a,b)=>b.score-a.score||b.words.length-a.words.length||b.longest-a.longest||a.name.localeCompare(b.name));}
+function renderRanks(el,entries){
+  el.replaceChildren();
+  if(!entries.length){const p=document.createElement("p");p.className="muted";p.textContent="No scores yet. Plenty of opportunity to disappoint.";el.append(p);return;}
+  let rank=0,last=null;
+  sortedRanks(entries).forEach((r,i)=>{
+    const signature=[r.score,r.words.length,r.longest].join("|");
+    if(signature!==last)rank=i+1;
+    last=signature;
+    const row=document.createElement("div");row.className="rank-row";
+    const badge=document.createElement("span");badge.className="rank-num";badge.textContent=["🥇","🥈","🥉"][rank-1]||rank+".";
+    const name=document.createElement("span");name.textContent=r.name+" · "+r.words.length+" words";
+    const score=document.createElement("strong");score.textContent=r.score+" pts";
+    row.append(badge,name,score);el.append(row);
   });
 }
-
-buildBoard();
-
-// ==========================================
-// PLAYER START
-// ==========================================
-
-function startGame() {
-  if (!dictionaryReady || WORDS.size === 0) {
-    showMessage("Dictionary is not ready. Please wait.");
-    return;
-  }
-
-  if (running) return;
-
-  const name=document.getElementById("playerName")
-    .value.trim();
-
-  if (!name) {
-    showMessage("Please enter your name.");
-    return;
-  }
-
-  currentPlayer=name;
-  selected=[];
-  foundWords=new Set();
-  score=0;
-  seconds=TURN_LENGTH;
-  running=true;
-
-  document.getElementById("playerHeading").textContent =
-    "Playing: " + name;
-
-  document.getElementById("startButton").disabled=true;
-  document.getElementById("playerName").disabled=true;
-  document.getElementById("resultsPanel").classList.add("hidden");
-
-  updateStats();
-  renderWords();
-
-  document.querySelectorAll(".tile").forEach(tile=>{
-    tile.disabled=false;
-  });
-
-  updateSelection();
-  updateTimer();
-
-  showMessage("The clock is ticking. Show us what you've got.");
-
-  timerInterval=setInterval(()=>{
-    seconds--;
-    updateTimer();
-
-    if (seconds<=0) endGame();
-  },1000);
+function renderAwards(el,awards){
+  el.replaceChildren();
+  for(const a of awards){const row=document.createElement("div");row.className="award";const icon=document.createElement("span");icon.className="award-icon";icon.textContent=a.icon;const text=document.createElement("div");const title=document.createElement("strong");title.textContent=a.name;const desc=document.createElement("small");desc.textContent=a.desc;text.append(title,desc);row.append(icon,text);el.append(row);}
 }
-
-// ==========================================
-// LETTER SELECTION
-// ==========================================
-
-function adjacent(a,b) {
-  const rowA=Math.floor(a/4);
-  const colA=a%4;
-  const rowB=Math.floor(b/4);
-  const colB=b%4;
-
-  return Math.abs(rowA-rowB)<=1 &&
-    Math.abs(colA-colB)<=1 && a!==b;
+function beep(kind="good"){
+  if(!$("sound").checked)return;
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioContext=audioContext||new AC();if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+    const osc=audioContext.createOscillator(),gain=audioContext.createGain(),now=audioContext.currentTime;
+    osc.type="sine";osc.frequency.setValueAtTime(kind==="bad"?185:kind==="end"?520:660,now);
+    osc.frequency.exponentialRampToValueAtTime(kind==="bad"?120:kind==="end"?260:990,now+.12);
+    gain.gain.setValueAtTime(.045,now);gain.gain.exponentialRampToValueAtTime(.001,now+.18);
+    osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+.19);
+  }catch(e){}
 }
-
-function selectLetter(index) {
-  if (!running) return;
-
-  if (selected.includes(index)) {
-    if (selected[selected.length-1]===index) {
-      selected.pop();
-    } else {
-      showMessage("You can only undo your last letter.");
-      return;
-    }
-  } else {
-    if (selected.length>0 &&
-        !adjacent(selected[selected.length-1],index)) {
-      showMessage("That letter isn't touching your last one.");
-      return;
-    }
-
-    selected.push(index);
-  }
-
-  updateSelection();
+function feedback(s,kind=""){const el=$("feedback");el.textContent=s;el.className=kind;}
+function startTurn(){
+  if(!ready||session||preparing)return;
+  const name=chosenName(),m=mode(),d=difficulty(),cfg=CONFIG[d],date=today();
+  if(!name){toast("Enter your name, genius.");$("playerName").focus();return;}
+  if(m==="daily"&&state.dailyStarts.includes(dailyKey(date,d))){refreshLobby();return;}
+  if(m==="party"&&party&&party.results.some(r=>r.key===playerKey(name))){refreshLobby();return;}
+  if(m==="party"&&party&&party.difficulty!==d){setRadio("difficulty",party.difficulty);refreshLobby();return;}
+  preparing=true;$("viewRules").disabled=true;$("endPartyLobby").disabled=true;$("startButton").disabled=true;$("lobbyNotice").textContent="Preparing your board. The family is judging already.";
+  // Let the browser show the loading message before solving the board.
+  const startName=name,startMode=m,startDiff=d,startDate=date;
+  $("playerName").disabled=true;document.querySelectorAll('input[name="mode"],input[name="difficulty"]').forEach(e=>e.disabled=true);
+  setTimeout(()=>{
+    try{
+      let puzzle,seed;
+      if(startMode==="daily"){seed="daily|"+startDate+"|"+startDiff;puzzle=makePuzzle(seed,cfg.min);}
+      else if(startMode==="party"){
+        if(!party){seed="party|"+randomSeed();party={id:seed,difficulty:startDiff,puzzle:makePuzzle(seed,cfg.min),results:[]};}
+        seed=party.id;puzzle=party.puzzle;
+      }else{seed="practice|"+randomSeed();puzzle=makePuzzle(seed,cfg.min);}
+      if(puzzle.solutions.size===0)throw new Error("No playable words were found. Retry or check the dictionary.");
+      if(startMode==="daily")state.dailyStarts.push(dailyKey(startDate,startDiff));
+      state.lastName=startName;state.sound=$("sound").checked;saveState();
+      session={name:startName,key:playerKey(startName),mode:startMode,difficulty:startDiff,date:startDate,seed,puzzle,cfg,
+        selection:[],found:new Map(),badGuesses:new Set(),score:0,fast:0,start:0,deadline:0,timer:null,warned:false,drag:false,lastHit:-1};
+      $("playingName").textContent=startName;
+      $("playingMode").textContent=MODES[startMode]+" · "+cfg.name+" · "+cfg.min+"+ letters";
+      $("typedWord").value="";buildBoard();renderSelection();renderFound($("foundWords"),[]);
+      feedback(pick(JOKES.start));showScreen("game");
+      session.start=performance.now();session.deadline=session.start+cfg.seconds*1000;
+      updateClock();session.timer=setInterval(updateClock,100);
+      beep("good");
+    }catch(e){toast(e.message);refreshLobby();}
+    finally{preparing=false;$("viewRules").disabled=false;$("endPartyLobby").disabled=false;$("playerName").disabled=false;document.querySelectorAll('input[name="mode"]').forEach(e=>e.disabled=false);document.querySelectorAll('input[name="difficulty"]').forEach(e=>e.disabled=!!(mode()==="party"&&party));if(!session)refreshLobby();}
+  },45);
 }
-
-function updateSelection() {
-  document.querySelectorAll(".tile").forEach((tile,i)=>{
-    tile.classList.toggle("selected",selected.includes(i));
-  });
-
-  const word=selected.map(i=>letters[i]).join("");
-
-  document.getElementById("currentWord").textContent=word || "—";
-
-  document.getElementById("undoButton").disabled =
-    !running || selected.length===0;
-
-  document.getElementById("clearButton").disabled =
-    !running || selected.length===0;
-
-  document.getElementById("submitButton").disabled =
-    !running || selected.length<3;
-}
-
-function undoLetter() {
-  if (!running) return;
-  selected.pop();
-  updateSelection();
-}
-
-function clearSelection() {
-  selected=[];
-  updateSelection();
-}
-
-// ==========================================
-// VALIDATION AND SCORING
-// ==========================================
-
-function wordPoints(length) {
-  if (length===3) return 1;
-  if (length===4) return 2;
-  if (length===5) return 4;
-  if (length===6) return 6;
-  if (length===7) return 10;
-  return 15;
-}
-
-function submitWord() {
-  if (!running || selected.length<3) return;
-
-  const word=selected.map(i=>letters[i]).join("").toLowerCase();
-
-  if (foundWords.has(word)) {
-    showMessage("Already found! We're not giving you points twice.");
-    clearSelection();
-    return;
-  }
-
-  if (!WORDS.has(word)) {
-    showMessage(word.toUpperCase() +
-      " isn't in our dictionary. Nice try, Shakespeare.");
-    clearSelection();
-    return;
-  }
-
-  foundWords.add(word);
-
-  const points=wordPoints(word.length);
-  score+=points;
-
-  showMessage("Excellent! +" + points + " points. Don't get cocky.");
-
-  clearSelection();
-  updateStats();
-  renderWords();
-}
-
-function updateStats() {
-  document.getElementById("playerScore").textContent=score;
-  document.getElementById("wordCount").textContent=foundWords.size;
-}
-
-function renderWords() {
-  const list=document.getElementById("wordList");
-  list.innerHTML="";
-
-  if (foundWords.size===0) {
-    list.innerHTML=
-      '<span class="instructions">Nothing to brag about yet.</span>';
-    return;
-  }
-
-  [...foundWords].sort().forEach(word=>{
-    const chip=document.createElement("span");
-
-    chip.className="word-chip";
-    chip.textContent=word.toUpperCase()+" +"+wordPoints(word.length);
-
-    list.appendChild(chip);
+function buildBoard(){
+  const board=$("board");board.replaceChildren();
+  session.puzzle.letters.forEach((l,i)=>{
+    const tile=document.createElement("button");tile.type="button";tile.className="tile";tile.dataset.index=i;tile.setAttribute("aria-label",l+", row "+(Math.floor(i/4)+1)+", column "+(i%4+1));tile.setAttribute("aria-pressed","false");
+    const step=document.createElement("span");step.className="step";step.setAttribute("aria-hidden","true");tile.append(document.createTextNode(l),step);board.append(tile);
   });
 }
-
-function showMessage(message) {
-  document.getElementById("message").textContent=message;
-}
-
-// ==========================================
-// TIMER
-// ==========================================
-
-function updateTimer() {
-  const mins=Math.floor(seconds/60);
-  const secs=seconds%60;
-
-  document.getElementById("timer").textContent =
-    mins+":"+String(secs).padStart(2,"0");
-
-  document.getElementById("timeDisplay").textContent=seconds;
-
-  document.getElementById("timer").classList.toggle(
-    "warning",seconds<=15
-  );
-
-  document.getElementById("timerBar").style.width =
-    (seconds/TURN_LENGTH*100)+"%";
-}
-
-// ==========================================
-// END TURN
-// ==========================================
-
-function endGame() {
-  if (!running) return;
-
-  running=false;
-  clearInterval(timerInterval);
-  selected=[];
-
-  document.querySelectorAll(".tile").forEach(tile=>{
-    tile.disabled=true;
-    tile.classList.remove("selected");
+function active(){if(!session)return false;if(performance.now()>=session.deadline&&session.deadline>0){finishTurn();return false;}return true;}
+function selectionWord(){return session.selection.map(i=>session.puzzle.letters[i]).join("").toLowerCase();}
+function renderSelection(){
+  if(!session)return;
+  const selected=session.selection;
+  Array.from($("board").children).forEach((tile,i)=>{
+    const at=selected.indexOf(i);tile.classList.toggle("selected",at>=0);tile.classList.toggle("last",at>=0&&at===selected.length-1);
+    tile.setAttribute("aria-pressed",String(at>=0));tile.querySelector(".step").textContent=at>=0?at+1:"";
   });
-
-  updateSelection();
-
-  document.getElementById("startButton").disabled=false;
-  document.getElementById("playerName").disabled=false;
-
-  document.getElementById("finalScore").textContent=score;
-  document.getElementById("finalWords").textContent=foundWords.size;
-
-  const longest=[...foundWords]
-    .sort((a,b)=>b.length-a.length)[0] || "—";
-
-  document.getElementById("longestWord").textContent=
-    longest.toUpperCase();
-
-  document.getElementById("resultsHeading").textContent=
-    "Well played, "+currentPlayer+"!";
-
-  document.getElementById("resultsMessage").textContent=
-    score>=30 ? "Impressive. Unfortunately, we all have to hear about it now." :
-    score>=15 ? "Not bad. Try not to let it go to your head." :
-    "There's always next time. Maybe bring a dictionary.";
-
-  document.getElementById("resultsPanel").classList.remove("hidden");
-
-  saveScore(currentPlayer,score);
-  renderLeaderboard();
-
-  showMessage("Time's up! Your reign of terror is over.");
+  $("currentWord").textContent=selectionWord().toUpperCase()||"—";
+  $("submitButton").disabled=selected.length<session.cfg.min;
+  $("undoButton").disabled=$("clearButton").disabled=!selected.length;
 }
-
-// ==========================================
-// FAMILY LEADERBOARD
-// ==========================================
-
-function storageKey() {
-  return "caplinger-mistletoe-scores-"+dateKey();
-}
-
-function getScores() {
-  try {
-    return JSON.parse(localStorage.getItem(storageKey())) || {};
-  } catch(e) {
-    return {};
-  }
-}
-
-function saveScore(name,points) {
-  const scores=getScores();
-
-  if (!scores[name]) scores[name]=[];
-
-  scores[name].push(points);
-
-  localStorage.setItem(storageKey(),JSON.stringify(scores));
-}
-
-function renderLeaderboard() {
-  const scores=getScores();
-
-  const entries=Object.entries(scores)
-    .map(([name,values])=>({
-      name,
-      score:values.reduce((a,b)=>a+b,0),
-      turns:values.length
-    }))
-    .sort((a,b)=>b.score-a.score);
-
-  const container=document.getElementById("leaderboard");
-  container.innerHTML="";
-
-  if (entries.length===0) {
-    container.innerHTML=
-      '<p class="instructions">No scores yet. Plenty of opportunity to disappoint.</p>';
+function selectIndex(i,drag=false){
+  if(!active())return;
+  const a=session.selection,last=a.at(-1);
+  if(a.includes(i)){
+    if(drag&&a.length>1&&a.at(-2)===i)a.pop();
+    else if(!drag&&last===i)a.pop();
+    else return;
+  }else if(a.length&&!NEIGHBORS[last].includes(i)){
+    if(!drag)feedback("Choose a letter touching the last one, including diagonals.","bad");
     return;
-  }
-
-  entries.forEach((entry,index)=>{
-    const row=document.createElement("div");
-    row.className="leaderboard-row";
-
-    const left=document.createElement("span");
-    left.textContent=
-      (["🥇","🥈","🥉"][index] || (index+1)+".")+
-      " "+entry.name+" ("+entry.turns+" turns)";
-
-    const right=document.createElement("strong");
-    right.textContent=entry.score+" pts";
-
-    row.append(left,right);
-    container.appendChild(row);
-  });
+  }else a.push(i);
+  $("typedWord").value="";renderSelection();
 }
-
-// ==========================================
-// NEXT PLAYER
-// ==========================================
-
-function nextPlayer() {
-  document.getElementById("resultsPanel").classList.add("hidden");
-
-  document.getElementById("playerHeading").textContent=
-    "Enter Next Player";
-
-  document.getElementById("playerName").value="";
-  document.getElementById("playerName").disabled=false;
-  document.getElementById("playerName").focus();
-
-  document.getElementById("playerScore").textContent="0";
-  document.getElementById("wordCount").textContent="0";
-
-  document.getElementById("timer").textContent="1:30";
-  document.getElementById("timeDisplay").textContent="90";
-  document.getElementById("timerBar").style.width="100%";
-
-  document.getElementById("currentWord").textContent="—";
-
-  document.getElementById("wordList").innerHTML=
-    '<span class="instructions">Nothing to brag about yet.</span>';
-
-  document.getElementById("startButton").disabled=false;
-
-  buildBoard();
-  showMessage("Same board. New victim. Good luck.");
+const board=$("board");
+function hitTile(x,y){const hit=document.elementFromPoint(x,y)?.closest(".tile");return hit&&board.contains(hit)?Number(hit.dataset.index):-1;}
+board.addEventListener("pointerdown",e=>{
+  if(!session||e.button!==0||!e.isPrimary)return;
+  const i=hitTile(e.clientX,e.clientY);if(i<0)return;
+  e.preventDefault();selectIndex(i);if(!session)return;
+  session.drag=true;session.lastHit=i;try{board.setPointerCapture(e.pointerId);}catch{}
+});
+board.addEventListener("pointermove",e=>{
+  if(!session?.drag||!e.isPrimary)return;
+  const i=hitTile(e.clientX,e.clientY);
+  if(i>=0&&i!==session.lastHit){session.lastHit=i;selectIndex(i,true);}
+});
+function stopDrag(){if(session){session.drag=false;session.lastHit=-1;}}
+board.addEventListener("pointerup",stopDrag);board.addEventListener("pointercancel",stopDrag);board.addEventListener("lostpointercapture",stopDrag);
+board.addEventListener("click",e=>{if(e.detail===0&&e.target.closest(".tile"))selectIndex(Number(e.target.closest(".tile").dataset.index));});
+function clearSelection(){if(!session)return;session.selection=[];$("typedWord").value="";renderSelection();}
+function submit(word,path){
+  if(!active())return;
+  if(word.length<session.cfg.min){feedback("You need at least "+session.cfg.min+" letters in this difficulty.","bad");return;}
+  if(!path){feedback(word.toUpperCase()+" cannot be connected on this board. Try a different path.","bad");beep("bad");return;}
+  if(session.found.has(word)){feedback(pick(JOKES.dup),"bad");clearSelection();return;}
+  if(!dictionary.has(word)){session.badGuesses.add(word);feedback(word.toUpperCase()+" isn't in the dictionary. "+pick(JOKES.bad),"bad");beep("bad");clearSelection();return;}
+  const p=points(word.length);
+  session.found.set(word,p);session.score+=p;
+  if(performance.now()-session.start<=15000)session.fast++;
+  feedback("+"+p+" point"+(p===1?"":"s")+"! "+pick(JOKES.good),"good");beep("good");clearSelection();
+  $("score").textContent=session.score;$("wordCount").textContent=session.found.size;
+  renderFound($("foundWords"),Array.from(session.found.keys()));
 }
-
-// ==========================================
-// RESET LEADERBOARD
-// ==========================================
-
-function resetScores() {
-  if (!confirm("Erase today's family leaderboard?")) return;
-
-  localStorage.removeItem(storageKey());
-  renderLeaderboard();
+function renderFound(el,words){
+  el.replaceChildren();
+  if(!words.length){const p=document.createElement("span");p.className="muted";p.textContent="Nothing to brag about yet.";el.append(p);return;}
+  for(const w of [...words].reverse()){const chip=document.createElement("span");chip.className="chip";chip.textContent=w.toUpperCase();const p=document.createElement("b");p.textContent="+"+points(w.length);chip.append(p);el.append(chip);}
 }
-
-// ==========================================
-// INITIALIZE
-// ==========================================
-
+function updateClock(){
+  if(!session)return;
+  const remaining=Math.max(0,session.deadline-performance.now()),seconds=Math.ceil(remaining/1000);
+  $("time").textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+  $("score").textContent=session.score;$("wordCount").textContent=session.found.size;
+  $("timeBar").style.width=(remaining/(session.cfg.seconds*1000)*100)+"%";
+  $("timeBar").classList.toggle("warning",seconds<=10);$("timerStat").classList.toggle("warning",seconds<=10);
+  if(seconds<=10&&seconds>0&&!session.warned){session.warned=true;feedback(pick(JOKES.time),"bad");beep("bad");}
+  if(remaining<=0)finishTurn();
+}
+function titleFor(score){
+  return score>=80?["Supreme Commander of the Porcelain Throne","The family bathroom now bears your name."]:
+    score>=60?["Dave's Worst Nightmare","Imagine all that Words With Friends training just to get dethroned."]:
+    score>=45?["Bathroom-Trained Intellectual","Disturbingly qualified. Please wash your hands."]:
+    score>=30?["Certified Caplinger Know-It-All","Impressive. Unfortunately, we all have to hear about it now."]:
+    score>=20?["Respectable Word Nerd","Solid performance. Try not to give a speech about it."]:
+    score>=10?["Barely Literate Elf","Santa acknowledges your contribution. Barely."]:
+    score>=5?["Christmas Casualty","The dictionary sends its condolences."]:
+    ["Unsupervised Toddler","Good news: there is nowhere to go but up."];
+}
+function finishTurn(){
+  if(!session)return;
+  const s=session;session=null;clearInterval(s.timer);
+  const words=Array.from(s.found.keys()),longest=words.reduce((n,w)=>Math.max(n,w.length),0);
+  const competitors=s.mode==="party"?party.results:state.games.filter(x=>x.mode===s.mode&&x.difficulty===s.difficulty);
+  const previous=competitors.length?Math.max(...competitors.map(x=>x.score)):null;
+  const r={name:s.name,key:s.key,mode:s.mode,difficulty:s.difficulty,date:s.date,seed:s.seed,score:s.score,words,longest,fast:s.fast,invalid:s.badGuesses.size,elapsed:Math.min(s.cfg.seconds,Math.ceil((performance.now()-s.start)/1000)),record:previous!==null&&s.score>previous,awards:[]};
+  r.awards=AWARDS.filter(a=>a.test(r)).map(a=>a.id);
+  for(const id of r.awards)if(!state.awards.some(a=>a.key===r.key&&a.id===id))state.awards.push({key:r.key,id});
+  state.games.push(r);
+  // Store a bounded history; the persistent achievement collection is separate.
+  if(state.games.length>1200)state.games=state.games.slice(-1200);
+  if(s.mode==="party")party.results.push(r);
+  saveState();lastResult={r,puzzle:s.puzzle};
+  showResults();
+  beep("end");if(r.record||r.score>=30)confetti();
+}
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const box=document.createElement("div");box.className="confetti";box.setAttribute("aria-hidden","true");
+  for(let i=0;i<48;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=pick(["#c89f50","#a74239","#276947","#f2ddab"]);p.style.animationDelay=Math.random()*.55+"s";p.style.setProperty("--dx",(Math.random()*160-80)+"px");box.append(p);}
+  document.body.append(box);setTimeout(()=>box.remove(),2700);
+}
+function renderSolutions(el,words){
+  el.replaceChildren();const sorted=[...words].sort((a,b)=>b.length-a.length||a.localeCompare(b));
+  if(!sorted.length){el.textContent="None! You absolute menace.";return;}
+  for(const w of sorted){const span=document.createElement("span");span.className="chip";span.textContent=w.toUpperCase();el.append(span);}
+}
+function showResults(){
+  const {r,puzzle}=lastResult,[title,roast]=titleFor(r.score);
+  $("resultPlayer").textContent=r.name+" · "+CONFIG[r.difficulty].name;
+  $("resultPoints").textContent=r.score;$("resultTitle").textContent=title;$("resultRoast").textContent=roast;
+  $("resultWords").textContent=r.words.length;$("resultLongest").textContent=r.longest||"—";$("resultTime").textContent=r.elapsed+"s";
+  const earned=AWARDS.filter(a=>r.awards.includes(a.id));$("resultAwardsSection").hidden=!earned.length;renderAwards($("resultAwards"),earned);
+  const partyMode=r.mode==="party";
+  $("partyNotice").hidden=!partyMode;$("endPartyResults").hidden=!partyMode;$("revealSection").hidden=partyMode;$("resultFoundSection").hidden=partyMode;
+  $("nextButton").textContent=partyMode?"Pass to next player":"Back to game selection";
+  $("shareFallback").hidden=true;$("wordReveal").open=false;
+  if(!partyMode){
+    const missed=[...puzzle.solutions].filter(w=>!r.words.includes(w));const possiblePoints=[...puzzle.solutions].reduce((a,w)=>a+points(w.length),0);
+    $("solutionStats").textContent=r.words.length+" of "+puzzle.solutions.size+" possible words · "+Math.round(r.score/Math.max(1,possiblePoints)*100)+"% of available points.";
+    renderSolutions($("missedList"),missed);renderFound($("resultFound"),r.words);
+  }else{$("missedList").replaceChildren();$("resultFound").replaceChildren();}
+  $("resultBoardCaption").textContent=partyMode?"Current party board":r.mode==="daily"?dateLabel(r.date)+" · this device":"Practice mode · not ranked";
+  renderRanks($("resultLeaderboard"),leaderboardFor(r.mode,r.difficulty,r.date));showScreen("results");
+}
+function shareMessage(r){
+  const squares=Math.min(10,Math.floor(r.score/8));
+  const bar="🟩".repeat(squares)+"⬜".repeat(10-squares);
+  const [title]=titleFor(r.score);
+  const awards=AWARDS.filter(a=>r.awards.includes(a.id)).map(a=>a.icon+" "+a.name);
+  return [
+    "🎄 CAPLINGER MISTLETOE MIXUP",dateLabel(r.date)+" · "+MODES[r.mode]+" · "+CONFIG[r.difficulty].name,
+    "",r.name+": "+r.score+" points | "+r.words.length+" words | longest "+r.longest+" letters",bar+" (80+ points fills the meter)","🏆 "+title,
+    ...(awards.length?["Awards: "+awards.join(", ")]:[]),"",
+    r.score>=60?"Dave, consider this your formal eviction notice from the throne.":"No bathroom training required. Think you can beat me?",
+    SITE
+  ].join("\n");
+}
+async function copyText(text,fallback,textarea){
+  try{if(!navigator.clipboard?.writeText)throw new Error("Clipboard unavailable");await navigator.clipboard.writeText(text);toast("Copied! Go stir up the family group chat.");return;}
+  catch(e){$(fallback).hidden=false;const field=$(textarea);field.value=text;field.focus();field.select();toast("Select and copy the message below.");}
+}
+async function shareResult(){
+  if(!lastResult)return;const text=shareMessage(lastResult.r);
+  if(navigator.share){try{await navigator.share({title:"Caplinger Mistletoe Mixup",text});return;}catch(e){if(e.name==="AbortError")return;}}
+  await copyText(text,"shareFallback","shareText");
+}
+function endParty(){
+  if(!party||session)return;
+  if(!confirm("End this party board and reveal all answers? No more turns can be added."))return;
+  finalParty=party;party=null;saveState();
+  renderRanks($("partyFinalLeaderboard"),finalParty.results);
+  const sample=[...finalParty.puzzle.solutions];
+  $("partySolutionStats").textContent=sample.length+" possible words · "+sample.reduce((a,w)=>a+points(w.length),0)+" total available points.";
+  renderSolutions($("partySolutionList"),sample);$("partyShareFallback").hidden=true;showScreen("partyFinal");
+}
+function partyMessage(){
+  const entries=sortedRanks(finalParty.results);
+  return ["🎄 CAPLINGER MISTLETOE MIXUP","Family Party · "+CONFIG[finalParty.difficulty].name,"",...entries.map((r,i)=>(i+1)+". "+r.name+" — "+r.score+" pts ("+r.words.length+" words)"),"","Family disputes may now resume. Dave, leave the bathroom.",SITE].join("\n");
+}
+function goLobby(nextPartyPlayer=false){
+  if(mode()==="party"&&party)setRadio("difficulty",party.difficulty);
+  if(nextPartyPlayer){setRadio("mode","party");if(party)setRadio("difficulty",party.difficulty);$("playerName").value="";}
+  else $("playerName").value=state.lastName||"";
+  showScreen("lobby");refreshLobby();
+}
+// Controls
+$("retryDictionary").addEventListener("click",loadDictionary);
+$("enterButton").addEventListener("click",()=>{if(ready)goLobby();});
+$("viewRules").addEventListener("click",()=>showScreen("rules"));
+$("playerName").value=state.lastName;$("sound").checked=state.sound;
+$("playerName").addEventListener("input",refreshLobby);
+$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("startButton").disabled)startTurn();});
+document.querySelectorAll('input[name="mode"],input[name="difficulty"]').forEach(el=>el.addEventListener("change",()=>{
+  if(mode()==="party"&&party)setRadio("difficulty",party.difficulty);
+  refreshLobby();
+}));
+$("sound").addEventListener("change",()=>{state.sound=$("sound").checked;saveState();if(state.sound)beep();});
+$("startButton").addEventListener("click",startTurn);
+$("undoButton").addEventListener("click",()=>{if(active()){session.selection.pop();renderSelection();}});
+$("clearButton").addEventListener("click",()=>{if(active())clearSelection();});
+$("submitButton").addEventListener("click",()=>{if(active())submit(selectionWord(),session.selection);});
+$("typedForm").addEventListener("submit",e=>{
+  e.preventDefault();if(!active())return;
+  const word=$("typedWord").value.trim().toLowerCase();
+  if(!/^[a-z]+$/.test(word)){feedback("Use letters A–Z only.","bad");return;}
+  submit(word,findPath(session.puzzle.letters,word));
+});
+$("typedWord").addEventListener("input",()=>{if(session?.selection.length){session.selection=[];renderSelection();}});
+$("quitButton").addEventListener("click",()=>{if(session&&confirm("End your turn now? Your current score will be saved."))finishTurn();});
+$("nextButton").addEventListener("click",()=>goLobby(lastResult?.r.mode==="party"));
+$("endPartyResults").addEventListener("click",endParty);$("endPartyLobby").addEventListener("click",endParty);
+$("newPartyButton").addEventListener("click",()=>{finalParty=null;goLobby(true);});
+$("shareButton").addEventListener("click",shareResult);
+$("copyButton").addEventListener("click",()=>{if(lastResult)copyText(shareMessage(lastResult.r),"shareFallback","shareText");});
+$("shareParty").addEventListener("click",()=>{if(finalParty)copyText(partyMessage(),"partyShareFallback","partyShareText");});
+document.addEventListener("visibilitychange",()=>{if(session)updateClock();});
+document.addEventListener("keydown",e=>{
+  if(!session||e.target.matches("input,textarea,button"))return;
+  if(e.key==="Escape"){e.preventDefault();clearSelection();}
+  else if(e.key==="Backspace"&&active()){e.preventDefault();session.selection.pop();renderSelection();}
+  else if(e.key==="Enter"&&active()&&session.selection.length>=session.cfg.min){e.preventDefault();submit(selectionWord(),session.selection);}
+});
 loadDictionary();
-
 </script>
-
 </body>
 </html>
